@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T08:50:31.772473+00:00",
+  "updated_at": "2026-11-29T09:40:30.167488+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -1508,6 +1508,21 @@
       "title_ar": "الإسبان يدلون بأحواتهم في انتخابات عامة وسط سباق محتدم لرئيس الوزراء سانشيز",
       "summary_ar": "دعا رئيس الوزراء الإسباني لانتخابات مبكرة بعد رفض النواب للتعديلات المقترحة على قوانين الإسكان في البلاد، فيما يخوض سباقاً محتدماً.",
       "detailed_ar": "توجه الناخبون الإسبان للإدلاء بأصواتهم في انتخابات عامة تشهد سباقاً محتدماً لرئيس الوزراء سانشيز. وكان رئيس الوزراء قد دعا إلى إجراء انتخابات مبكرة على خلفية رفض أعضاء البرلمان (النواب) للتعديلات المخطط لها على قوانين الإسكان في البلاد.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "9fed1dea1be17427d1776259",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Israeli leadership rivals begin talks to break election deadlock",
+      "excerpt": "Caretaker Prime Minister Benjamin Netanyahu and Gadi Eisenkot are meeting after the former proposed a unity government.",
+      "published_at": "Sun, 29 Nov 2026 09:15:55 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "منافسو القيادة الإسرائيلية يبدؤون محادثات لكسر الجمود الانتخابي",
+      "summary_ar": "يعقد رئيس الوزراء لتصريف الأعمال بنيامين نتنياهو وغادي آيزنكوت اجتماعا بعد مقترح الأول تشكيل حكومة وحدة.",
+      "detailed_ar": "بدأ منافسون في القيادة الإسرائيلية، يضمون رئيس الوزراء لتصريف الأعمال بنيامين نتنياهو وغادي آيزنكوت، اجتماعات ومحادثات بهدف كسر الجمود الانتخابي، وذلك في أعقاب مقترح تقدم به نتنياهو يقضي بتشكيل حكومة وحدة.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
