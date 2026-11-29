@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T03:27:04.667309+00:00",
+  "updated_at": "2026-11-29T04:37:15.145950+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -1450,6 +1450,46 @@
       "detailed_ar": "وفقاً لما نقلته صحيفة هآرتس، عرض رئيس الوزراء الإسرائيلي المنتهية ولايته بنيامين نتنياهو على رئيس الوزراء الإسرائيلي المكلف غادي آيزنكوت أن يتولى رئاسة الوزراء أولاً ضمن إطار اتفاق للتناوب على المنصب. ومن جهته، دعا آيزنكوت نتنياهو إلى عقد محادثات مباشرة بهدف \"اختبار مدى جدية\" هذا العرض، على أن يلتقي الطرفان يوم الأحد للتفاوض بشأن تشكيل الحكومة على ضوء هذا المقترح.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "653919925a98f362a0edfec1",
+      "source": "BBC Arabic",
+      "article_url": "https://www.bbc.com/arabic/articles/cvze7wxd652lo?at_medium=RSS&at_campaign=rss",
+      "original_title": "التحالف يعلن إسقاط صاروخ بالستي أطلقه الحوثيون باتجاه الرياض عقب ساعات من تنفيذه \"عملية رد عسكري\" في اليمن",
+      "excerpt": "قال التحالف بقيادة السعودية في وقت مبكر يوم الأحد، إن \"الدفاع الجوي اعترض ودمر صاروخاً بالستياً أطلقته \"الميليشيا الحوثية الإرهابية باتجاه العاصمة السعودية الرياض\".",
+      "published_at": "Sun, 29 Nov 2026 04:07:43 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "التحالف يعلن إسقاط صاروخ بالستي أطلقه الحوثيون باتجاه الرياض عقب ساعات من تنفيذه \"عملية رد عسكري\" في اليمن",
+      "summary_ar": "أعلن التحالف بقيادة السعودية اعتراض ودمر صاروخاً بالستياً أطلقته جماعة الحوثي باتجاه الرياض، وذلك بعد ساعات من تنفيذ عملية رد عسكري في اليمن.",
+      "detailed_ar": "أعلن التحالف بقيادة السعودية، في وقت مبكر من يوم الأحد، أن قوات الدفاع الجوي اعترضت ودمرت صاروخاً بالستياً أطلقته \"الميليشيا الحوثية الإرهابية\" باتجاه العاصمة السعودية الرياض. وجاء هذا الإعلان عقب ساعات قليلة من تنفيذ التحالف لـ \"عملية رد عسكري\" داخل اليمن.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "b3db4424cbd388a4a0908aa6",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cmd7122nrnygo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Israeli leadership rivals to hold critical talks to break election deadlock",
+      "excerpt": "Caretaker Prime Minister Benjamin Netanyahu will meet Gadi Eisenkot, who has a week to form an administration.",
+      "published_at": "Sun, 29 Nov 2026 04:12:53 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "منافسو القيادة الإسرائيلية يعقدون محادثات حاسمة لكسر جمود الانتخابات",
+      "summary_ar": "يلتقي رئيس وزراء تصريف الأعمال بنيامين نتنياهو مع غادي أيزنكوت، الذي أمامه أسبوع لتشكيل إدارة جديدة.",
+      "detailed_ar": "من المقرر أن يعقد رئيس وزراء تصريف الأعمال بنيامين نتنياهو لقاءً مع غادي أيزنكوت، الذي يمتلك مهلة مدتها أسبوع واحد لتشكيل إدارة جديدة، وذلك في إطار محادثات حاسمة تهدف إلى كسر جمود الانتخابات بين منافسي القيادة الإسرائيلية.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "3e3eb4501096b6223785547e",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&at_campaign=rss",
+      "original_title": "'They just kept killing': Ex-president's murder trial to re-open memories of violent drug war",
+      "excerpt": "It offers thousands of victims of Rodrigo Duterte's anti-drug campaign the accountability denied since the killings began.",
+      "published_at": "Sat, 28 Nov 2026 23:14:55 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة"
     }
   ]
 }
