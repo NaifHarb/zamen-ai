@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T01:15:22.855532+00:00",
+  "updated_at": "2026-11-30T02:30:16.386501+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -1553,6 +1553,21 @@
       "title_ar": "إسرائيل توافق على نشر قوات استقرار دولية في غزة وتواصل غاراتها على القطاع",
       "summary_ar": "أعلنت وزارة الخارجية الإسرائيلية أن هدف إسرائيل واضح ولم يتغير وهو نزع سلاح حركة حماس، بالتزامن مع موافقتها على نشر قوات استقرار دولية ومواصلة الغارات على غزة.",
       "detailed_ar": "ذكرت وزارة الخارجية الإسرائيلية في بيان أن هدف إسرائيل \"واضح ولم يتغير\" والمتمثل في نزع سلاح حركة حماس، وذلك في سياق تقرير أشار إلى موافقة إسرائيل على نشر قوات استقرار دولية في غزة ومواصلة غاراتها على القطاع.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "d18a41808fa5bbed038aae43",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/c64gn0lkvzq9o?at_medium=RSS&at_campaign=rss",
+      "original_title": "North Korean barbecue boom points to cash influx from war and cyber-crime",
+      "excerpt": "A string of expensive new barbecue restaurants is seen as a sign of a burgeoning consumption class.",
+      "published_at": "Sun, 29 Nov 2026 23:19:35 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "ازدهار مطاعم الشواء في كوريا الشمالية يشير إلى تدفق الأموال من الحرب والجريمة السيبرانية",
+      "summary_ar": "سلسلة من مطاعم الشواء الجديدة الباهظة الثمن تُعتبر مؤشراً على نمو طبقة استهلاكية في كوريا الشمالية.",
+      "detailed_ar": "أفادت تغطية إخبارية بأن ظهور سلسلة من مطاعم الشواء الجديدة باهظة الثمن يُنظر إليه على أنه علامة على نمو طبقة استهلاكية صاعدة في كوريا الشمالية، وسط مؤشرات على تدفق أموال ناجمة عن الحرب والجريمة السيبرانية.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
