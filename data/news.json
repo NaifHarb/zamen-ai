@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T16:30:12.567897+00:00",
+  "updated_at": "2026-12-01T18:27:04.477960+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -1823,6 +1823,21 @@
       "title_ar": "مشاريع قوانين حكومة مودي لتوسيع البرلمان تجتاز العقبة الأولى",
       "summary_ar": "تم إقرار مشاريع القوانين الخاصة بتوسيع البرلمان في المجلس الأدنى الهندي وستنتقل إلى المجلس الأعلى.",
       "detailed_ar": "اجتازت مشاريع القوانين المقدمة من حكومة مودي لتوسيع البرلمان عقبتها الأولى، حيث تم إقرارها في المجلس الأدنى للبرلمان، ومن المقرر أن تنتقل إلى المجلس الأعلى للحصول على الموافقة.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "d3922a33a4f666f3f5242394",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cqj6l9z18rn5o?at_medium=RSS&at_campaign=rss",
+      "original_title": "UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict",
+      "excerpt": "Israel rejects the report as biased, saying the message from the UN human rights office is that “terrorism pays”.",
+      "published_at": "Tue, 01 Dec 2026 17:47:29 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "الأمم المتحدة تقول إن إسرائيل وحزب الله ربما ارتكبا جرائم حرب في صراع لبنان",
+      "summary_ar": "الأمم المتحدة تشير إلى احتمال ارتكاب إسرائيل وحزب الله جرائم حرب في لبنان، وإسرائيل ترفض التقرير معتبرة أنه منحاز ويظهر أن \"الإرهاب يتيح مكاسب\".",
+      "detailed_ar": "أفادت الأمم المتحدة بأن إسرائيل وحزب الله ربما يكونان قد ارتكبا جرائم حرب خلال الصراع في لبنان. وفي المقابل، رفضت إسرائيل هذا التقرير ووصفته بأنه منحاز، معتبرة أن الرسالة الموجهة من مكتب حقوق الإنسان التابع للأمم المتحدة مفادها أن \"الإرهاب يدفع ثمناً مربحاً\" (أو أن الإرهاب يتيح مكاسب).",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
