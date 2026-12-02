@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T17:38:32.651964+00:00",
+  "updated_at": "2026-12-02T19:37:19.788278+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -1928,6 +1928,21 @@
       "title_ar": "روبيو يحذر من مخاطر امتداد حرب أوكرانيا إلى دول أخرى",
       "summary_ar": "حذر وزير الخارجية الأمريكي في قمة لحلف الناتو بروكسل من احتمالية امتداد الحرب الأوكرانية وتوسع الأعمال العدائية لتشمل أراضي الحلف.",
       "detailed_ar": "صرح وزير الخارجية الأمريكي خلال مشاركته في قمة لحلف الناتو بمدينة بروكسل بأن هناك مخاطر تتمثل في احتمالية امتداد حرب أوكرانيا لتصل إلى دول أخرى. يأتي هذا التصريح وسط تصاعد المخاوف بين الحلفاء من احتمال امتداد الأعمال العدائية لتطال أراضي حلف شمال الأطلسي (الناتو).",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "b51943554021ca599ec64f2d",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cqj3k8gj8xlgo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Trump condemns decision to strip John Wayne's name from California airport",
+      "excerpt": "The president has criticised officials in Orange County for \"unfairly\" voting to rename John Wayne Airport.",
+      "published_at": "Wed, 02 Dec 2026 17:59:24 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "ترامب يدان قرار تجريد مطار كاليفورنيا من اسم جون واين",
+      "summary_ar": "انتقد الرئيس المسؤولين في مقاطعة أورانج بسبب التصويت \"بشكل غير عادل\" على إعادة تسمية مطار جون واين.",
+      "detailed_ar": "انتقد الرئيس المسؤولين في مقاطعة أورانج لتصويتهم \"بشكل غير عادل\" على إعادة تسمية مطار جون واين، مسجلاً إدانته لقرار تجريد المطار الواقع في ولاية كاليفورنيا من اسم الممثل الشهير.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
