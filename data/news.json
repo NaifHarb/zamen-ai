@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T17:44:15.822501+00:00",
+  "updated_at": "2026-12-04T18:43:33.220013+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2093,6 +2093,21 @@
       "title_ar": "الجيش الإسرائيلي يعلن استهداف مسلحين في الجنوب السوري قرب \"منطقة أمنية\" وكاتس يؤكد مقتل أربعة \"جهاديين\"",
       "summary_ar": "أعلن الجيش الإسرائيلي استهداف مسلحين في الجنوب السوري قرب \"منطقة أمنية\" مع تأكيد وقوع إصابات، بينما أكد كاتس مقتل أربعة \"جهاديين\".",
       "detailed_ar": "أكد الجيش الإسرائيلي في بيان له رصد إصابات في صفوف مسلحين استهدفهم في الجنوب السوري، وذلك بعد رصدهم قرب \"منطقة أمنية\". وفي السياق ذاته، أكد كاتس مقتل أربعة \"جهاديين\" جراء الاستهداف.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "766a1e9ebccb6c7d81746b53",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o?at_medium=RSS&at_campaign=rss",
+      "original_title": "Ex-Trump adviser John Bolton jailed for mishandling classified material",
+      "excerpt": "Trump's former national security adviser is sentenced to six months in prison.",
+      "published_at": "Fri, 04 Dec 2026 18:42:06 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "السجن لمستشار ترامب السابق جون بولتون لإساءة التعامل مع معلومات سرية",
+      "summary_ar": "الحكم على مستشار الأمن القومي السابق لترامب، جون بولتون، بالسجن لمدة ستة أشهر بتهمة إساءة التعامل مع مواد سرية.",
+      "detailed_ar": "حُكم على مستشار الأمن القومي السابق للرئيس الأمريكي دونالد ترامب، جون بولتون، بالسجن لمدة ستة أشهر بتهمة إساءة التعامل مع معلومات ومواد سرية، وذلك وفقاً لما ورد في تقرير إخباري نشر يوم الجمعة 4 ديسمبر 2026.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
