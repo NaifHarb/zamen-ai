@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T20:51:55.909801+00:00",
+  "updated_at": "2026-12-04T21:38:31.586555+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2108,6 +2108,21 @@
       "title_ar": "السجن لمستشار ترامب السابق جون بولتون لإساءة التعامل مع معلومات سرية",
       "summary_ar": "الحكم على مستشار الأمن القومي السابق لترامب، جون بولتون، بالسجن لمدة ستة أشهر بتهمة إساءة التعامل مع مواد سرية.",
       "detailed_ar": "حُكم على مستشار الأمن القومي السابق للرئيس الأمريكي دونالد ترامب، جون بولتون، بالسجن لمدة ستة أشهر بتهمة إساءة التعامل مع معلومات ومواد سرية، وذلك وفقاً لما ورد في تقرير إخباري نشر يوم الجمعة 4 ديسمبر 2026.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "7782e83701b975f92305792a",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cje39g12rprwo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Trump posthumously pardons jazz legend Billie Holiday",
+      "excerpt": "Trump's pardon comes nearly 80 years after the jazz singer was convicted for possessing narcotics.",
+      "published_at": "Fri, 04 Dec 2026 21:35:48 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "ترامب يمنح عفوًا بعد الموت لأيقونة الجاز بيلي هوليدي",
+      "summary_ar": "منح ترامب عفوًا بعد وفاتها لمغنية الجاز بيلي هوليدي، بعد نحو 80 عامًا من إدانتها بحيازة مخدرات.",
+      "detailed_ar": "أصدر ترامب عفوًا بعد وفاة أسطورة الجاز المغنية بيلي هوليدي، ويأتي هذا العفو بعد ما يقرب من 80 عامًا من إدانة هوليدي بتهمة حيازة مواد مخدرة.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
