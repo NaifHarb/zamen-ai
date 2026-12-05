@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T16:22:46.550372+00:00",
+  "updated_at": "2026-12-05T17:21:56.710354+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2153,6 +2153,21 @@
       "title_ar": "التحالف يطلق عملية \"رد عسكري حازم\" ضد الحوثيين بعد الهجوم على ميناء فرسان السعودي",
       "summary_ar": "أعلن التحالف بقيادة السعودية عن هجوم صاروخي استهدف ميناء فرسان، وتصديه لصاروخ باليستي باتجاه الرياض وطائرة مسيّرة نحو المنطقة الجنوبية في هجمات لجماعة الحوثي يوم السبت.",
       "detailed_ar": "أعلن التحالف بقيادة السعودية، يوم السبت، عن وقوع هجوم صاروخي استهدف ميناء فرسان السعودي الواقع على البحر الأحمر. وفي السياق ذاته، ذكر التحالف أنه تصدى لصاروخ باليستي آخر كان يُسدد باتجاه العاصمة الرياض، إضافة إلى اعتراض طائرة مسيّرة كانت توجّه نحو المنطقة الجنوبية، وذلك ضمن هجمات شنّتها جماعة أنصار الله الحوثية.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "1a983070dd1092b7e7b9ebec",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/c67423j09vwzo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Trump renames California forest after John Wayne after airport removes actor's name",
+      "excerpt": "In an executive order, Trump announced that the San Bernardino National Forest will now be named after late actor John Wayne.",
+      "published_at": "Sat, 05 Dec 2026 16:59:38 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "ترامب يطلق اسم جون واين على غابة في كاليفورنيا بعد إزالة اسم الممثل من مطار",
+      "summary_ar": "أعلن ترامب بموجب أمر تنفيذي عن إعادة تسمية غابة سان برناردينو الوطنية تخليداً لاسم الممثل الراحل جون واين.",
+      "detailed_ar": "أعلن ترامب في أمر تنفيذي أن غابة سان برناردينو الوطنية ستحمل اسم الممثل الراحل جون واين، وذلك يأتي في أعقاب قيام مطار بإزالة اسم الممثل.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
