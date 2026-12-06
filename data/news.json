@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T06:42:10.909945+00:00",
+  "updated_at": "2026-12-06T07:59:24.364289+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2198,6 +2198,21 @@
       "title_ar": "الجيش الأمريكي ينفذ حكم الإعدام بحق منفذ هجوم فورت هود رمياً بالرصاص",
       "summary_ar": "نفذ الجيش الأمريكي أول حكم إعدام منذ عام 1961 بحق منفذ هجوم فورت هود، عقب معركة قانونية استمرت لسنوات.",
       "detailed_ar": "نفذ الجيش الأمريكي حكم الإعدام رمياً بالرصاص بحق مهاجم فورت هود، في أول عملية إعدام تنفذها المؤسسة العسكرية الأمريكية منذ عام 1961. وقد جاء هذا الإعدام, الذي ورد أنه كان محل معركة قانونية امتدت لسنوات.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "a3442e871461726fdd00d96a",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Israel says it targeted Hamas military chief in overnight Gaza strike",
+      "excerpt": "It is not clear if Nafiz Sabih, the fifth head of Hamas's military wing since the start of the Gaza war, was killed in the strike.",
+      "published_at": "Sun, 06 Dec 2026 07:26:23 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "إسرائيل تقول إنها استهدفت قائد الجناح العسكري لحماس في غارة ليلية على غزة",
+      "summary_ar": "أعلنت إسرائيل استهداف نافذ صبيح، خامس رئيس للجناح العسكري لحماس منذ بدء حرب غزة، في غارة ليلية، وسط عدم وضوح بشأن مصيره.",
+      "detailed_ar": "أعلنت إسرائيل أنها استهدفت نافذ صبيح، الذي يُعد خامس رئيس للجناح العسكري لحماس منذ اندلاع حرب غزة، وذلك خلال غارة ليلية شنتها على قطاع غزة. وفي الوقت ذاته، ذكرت التغطية أنه ليس من الواضح بعد ما إذا كان صبيح قد قُتل جراء هذه الغارة أم لا.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
