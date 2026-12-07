@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T00:02:04.962796+00:00",
+  "updated_at": "2026-12-07T01:06:54.529094+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2273,6 +2273,36 @@
       "title_ar": "آيزنكوت يبلغ الرئيس الإسرائيلي بنجاحه في تشكيل حكومة جديدة",
       "summary_ar": "أبلغ آيزنكوت الرئيس الإسرائيلي بجاهزيته لعرض الحكومة الثامنة والثلاثين على الكنيست لعرضها، تمهيداً لإزاحة بنيامين نتنياهو من السلطة.",
       "detailed_ar": "أبلغ آيزنكوت الرئيس الإسرائيلي بأنه جاهز لعرض الحكومة الثامنة والثلاثين لإسرائيل على الكنيست، وهو ما يمهد الطريق لإزاحة بنيامين نتنياهو من السلطة.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "d7cb1ee21da2edb2b5711ca9",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&at_campaign=rss",
+      "original_title": "Eisenkot says he's ready to form Israeli government",
+      "excerpt": "His declaration puts him a step closer to replacing Benjamin Netanyahu on a path to a minority government.",
+      "published_at": "Sun, 06 Dec 2026 22:43:46 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "آيزنكوت يقول إنه مستعد لتشكيل حكومة إسرائيلية",
+      "summary_ar": "أعلن آيزنكوت عن استعداده لتشكيل حكومة إسرائيلية، مما يضعه خطوة أقرب نحو استبدال بنيامين نتنياهو عبر مسار يؤدي إلى حكومة أُقلية.",
+      "detailed_ar": "أعلن آيزنكوت عن استعداده لتشكيل حكومة إسرائيلية. وتأتي هذا التصريح ليضعه على مقربة خطوة واحدة من إمكانية استبدال رئيس الوزراء بنيامين نتنياهو، في ظل توجه محتمل نحو تشكيل حكومة أقلية.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "938430b8b3c05172ea3a46c2",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cje39dnq1lplo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Fighter jet downed near Hormuz was 'friendly fire' incident, US military says",
+      "excerpt": "The pilot ejected and was rescued by a drone boat after the F-16 fighter jet was accidentally targeted by another US aircraft.",
+      "published_at": "Mon, 07 Dec 2026 00:45:21 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "الجيش الأمريكي يقول إن إسقاط مقاتلة قرب هرمز كان حادث بنيران صديقة",
+      "summary_ar": "أفاد الجيش الأمريكي بأن طائرة مقاتلة من طراز F-16 أُسقطت قرب مضيق هرمز إثر استهدافها بطريق الخطأ من طائرة أمريكية أخرى، وقد نجا الطيار بعد قذفه لنفسه وإنقاذه بواسطة قارب مسير.",
+      "detailed_ar": "أعلن الجيش الأمريكي أن تحطم طائرة مقاتلة من طراز F-16 بالقرب من مضيق هرمز نتج عن حادث «نيران صديقة»، وذلك بعد أن استهدفتها طائرة أمريكية أخرى بطريق الخطأ. وقد تمكن الطيار من قذف نفسه خارج الطائرة وتم إنقاذه لاحقاً بواسطة قارب مسير، بحسب ما ورد في التفاصيل المقتضبة.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
