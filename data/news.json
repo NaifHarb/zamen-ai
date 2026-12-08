@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T16:49:21.893269+00:00",
+  "updated_at": "2026-12-08T17:42:38.550405+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2393,6 +2393,21 @@
       "title_ar": "ألكساندريا أوكاسيو-كورتيز تعلن ترشحها لمجلس الشيوخ في عام 2028",
       "summary_ar": "أعلنت ألكساندريا أوكاسيو-كورتيز ترشحها لعضوية مجلس الشيوخ في عام 2028، وذلك عقب إعلان زعيم الأقلية في المجلس تشاك شومر تقاعده.",
       "detailed_ar": "أعلنت ألكساندريا أوكاسيو-كورتيز عن ترشحها لخوض سباق مجلس الشيوخ المقرّر في عام 2028. وقد جاء هذا الإعلان في أعقاب إقرار زعيم الأقلية في مجلس الشيوخ، تشاك شومر، بأنه سيتقاعد.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "2a0f1a58dc388972ded58186",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/ckvg2zlnn99po?at_medium=RSS&at_campaign=rss",
+      "original_title": "Estonia questions whether Nato ready to fend off Russian threat by 2030",
+      "excerpt": "Estonia's defence minister has questioned whether Nato would be ready to fend off a Russian attack before 2030.",
+      "published_at": "Tue, 08 Dec 2026 17:18:43 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "إستونيا تشكك في مدى جاهزية الناتو لصد التهديد الروسي بحلول عام 2030",
+      "summary_ar": "شكك وزير دفاع إستونيا في استعداد حلف الناتو لصد أي هجوم روس محتمل قبل عام 2030.",
+      "detailed_ar": "شكك وزير دفاع إستونيا في مدى جاهزية حلف شمال الأطلسي (ناتو) لصد هجوم روسي محتمل قبل عام 2030.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
