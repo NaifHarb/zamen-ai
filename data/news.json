@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T06:33:03.845919+00:00",
+  "updated_at": "2026-12-10T08:47:55.688315+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2498,6 +2498,21 @@
       "title_ar": "روبيو يصف زيلينسكي رئيس أوكرانيا بأنه \"جاحد للجميل\" بسبب تشكيكه في دعم ترامب",
       "summary_ar": "صفق ماركو روبيو للرئيس الأوكراني فولوديمير زيلينسكي بوصفه \"جاحد للجميل\" بعد أن اتهم إدارة ترامب بعدم الرغبة في انتصار أوكرانيا على روسيا.",
       "detailed_ar": "في مقابلة صحفية، اتهم الرئيس الأوكراني فولوديمير زيلينسكي إدارة ترامب بعدم الرغبة في أن تحقق أوكرانيا النصر في حربها ضد روسيا. وعلى إثر ذلك، وصف ماركو روبيو الرئيس الأوكراني بأنه \"جاحد للجميل\" لمواقف تشكيكه في الدعم الذي يقدمه دونالد ترامب.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "3b054753dc36460bc6fbbba4",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/ck868dxzxpgyo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Israeli parliament expected to approve new government with Eisenkot replacing Netanyahu as PM",
+      "excerpt": "Gadi Eisenkot only needs a simple majority in the confidence vote on Thursday to oust Israel's longest-serving prime minister.",
+      "published_at": "Thu, 10 Dec 2026 05:49:20 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "البرلمان الإسرائيلي يترقب الموافقة على حكومة جديدة مع إيزنكوت ليحل محل نتنياهو رئيسًا للوزراء",
+      "summary_ar": "يواجه رئيس الوزراء الإسرائيلي الأطول عهداً خطر الإطاحة به، حيث يحتاج غادي إيزنكوت فقط إلى أغلبية بسيطة في تصويت الثقة المقرر يوم الخميس لتشكيل الحكومة الجديدة.",
+      "detailed_ar": "من المتوقع أن يوافق البرلمان الإسرائيلي (الكنيست) على حكومة جديدة يوم الخميس، حيث يحل غادي إيزنكوت محل رئيس الوزراء الأطول عهداً في إسرائيل بنيامين نتنياهو. ولا يحتاج إيزنكوت سوى الحصول على أغلبية بسيطة في تصويت الثقة المقرر عقده يوم الخميس للإطاحة برئيس الوزراء الحالي.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
