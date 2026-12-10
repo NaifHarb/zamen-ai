@@ -26,12 +26,21 @@ function syncZamen() {
     }
     if (!items.size) throw new Error('No valid articles');
     const endpoint='https://api.github.com/repos/NaifHarb/zamen-ai/contents/data/sheets-news.json';
-    const headersApi={Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+    const headersApi={Authorization:'Bearer '+token,Accept:'application/vnd.github.object+json','X-GitHub-Api-Version':'2022-11-28'};
     const get=UrlFetchApp.fetch(endpoint,{headers:headersApi,muteHttpExceptions:true});
     let sha, old=[];
     if(get.getResponseCode()===200){
       const file=JSON.parse(get.getContentText()); sha=file.sha;
-      old=JSON.parse(Utilities.newBlob(Utilities.base64Decode(file.content.replace(/\s/g,''))).getDataAsString('UTF-8')).items;
+      // Contents API omits inline content for files larger than 1 MB.
+      let encoded = file.content;
+      if (!encoded) {
+        const blob = UrlFetchApp.fetch('https://api.github.com/repos/NaifHarb/zamen-ai/git/blobs/'+sha,{headers:headersApi,muteHttpExceptions:true});
+        if (blob.getResponseCode()!==200) throw new Error('GitHub blob HTTP '+blob.getResponseCode());
+        encoded=JSON.parse(blob.getContentText()).content;
+      }
+      if (!encoded) throw new Error('Missing GitHub dataset content');
+      old=JSON.parse(Utilities.newBlob(Utilities.base64Decode(encoded.replace(/\s/g,''))).getDataAsString('UTF-8')).items;
+      if (!Array.isArray(old)) throw new Error('Invalid existing dataset');
     } else if(get.getResponseCode()!==404) throw new Error('GitHub read HTTP '+get.getResponseCode());
     const merged=new Map(old.map(x=>[x.id,x]));
     for(const [id,item] of items) merged.set(id,item);
