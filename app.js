@@ -735,7 +735,7 @@ if (articleId) {
     pending = JSON.parse(sessionStorage.getItem(restoreKey));
     sessionStorage.removeItem(restoreKey);
   } catch {}
-  if (pending?.from.split('#')[0] === document.referrer && pending.to === location.href) {
+  if (pending?.from?.split('#')[0] === document.referrer && pending.to === location.href) {
     readerOrigin = pending.origin;
     history.replaceState({...history.state, zamenReaderOrigin: readerOrigin}, '');
   }
@@ -979,7 +979,9 @@ function showUpdated(datasets) {
 
 async function initialize() {
   announce('جارٍ تحميل الأخبار');
-  const isFeed = data => Array.isArray(data?.items);
+  const isFeed = data => Array.isArray(data?.items) && data.items.every(story =>
+    story && typeof story === 'object' && !Array.isArray(story) &&
+    (typeof story.id === 'string' || typeof story.id === 'number'));
   const isMap = data => data && typeof data === 'object' && !Array.isArray(data);
   void load('data/images.json', isMap).then(data => {
     images = data;
