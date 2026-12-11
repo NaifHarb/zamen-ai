@@ -311,10 +311,19 @@ const normalize = value => value.toLowerCase().normalize('NFKC').replace(/[\u064
 
 function filtered() {
   const needle = normalize(query);
-  return items.filter(story => {
+  const matching = items.filter(story => {
     const inSection = category === saved ? fav.has(String(story.id)) :
       isDiscoverable(story) && (category === home || group(story) === category);
     return inSection && (!needle || normalize([story.title_ar, story.original_title, story.summary_ar, story.excerpt, story.source].join(' ')).includes(needle));
+  });
+  // Saved records keep their original IDs, including previously saved URL variants.
+  if (category === saved) return matching;
+  const seen = new Set();
+  return matching.filter(story => {
+    const key = sameStoryKey(story);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
   });
 }
 
@@ -538,14 +547,17 @@ function leadStory(list) {
 
 function sameStoryKey(story) {
   const url = safe(story.article_url);
-  if (!url) return normalize(title(story)).trim();
+  if (!url) return 'id:' + story.id;
   const canonical = new URL(url);
-  canonical.hash = '';
-  for (const key of [...canonical.searchParams.keys()]) {
-    if (/^(utm_|fbclid$|gclid$)/i.test(key)) canonical.searchParams.delete(key);
+  const query = canonical.search.slice(1).split('&');
+  const keys = query.map(part => new URLSearchParams(part).keys().next().value || '');
+  if (keys.some(key => /^(?:signature|sig|token|expires|x-amz-.*|x-goog-.*)$/i.test(key))) {
+    return story.article_url;
   }
-  canonical.searchParams.sort();
-  return canonical.hostname.replace(/^www\./, '') + canonical.pathname.replace(/\/$/, '') + canonical.search;
+  const retained = query.filter((_, index) => !/^(?:utm_.*|fbclid|gclid)$/i.test(keys[index]));
+  canonical.search = retained.join('&');
+  canonical.hash = '';
+  return canonical.href;
 }
 
 function empty(message, retry = false) {
@@ -581,27 +593,15 @@ function renderFeed(announceCount = true) {
     target.append(grid);
     return;
   }
-  const unique = [];
-  const seen = new Set();
-  const headlines = new Set();
-  for (const story of list) {
-    const key = sameStoryKey(story);
-    const headline = normalize(title(story)).replace(/[^\p{L}\p{N}]+/gu, '');
-    if (seen.has(key) || headlines.has(headline)) continue;
-    seen.add(key);
-    headlines.add(headline);
-    unique.push(story);
-  }
   const modes = [['grid','شبكة'],['list','قائمة'],['expanded','موسّع']];
   let mode = read('zamen-feed-view','grid');
   if (!modes.some(([key]) => key === mode)) mode = 'grid';
   const controls = element('div','','feed-view-controls');
   controls.setAttribute('role','group');
   controls.setAttribute('aria-label','طريقة عرض الأخبار');
-  const lead = leadStory(unique);
+  const lead = leadStory(list);
   const hero = card(lead,'featured');
-  hero.querySelector('.tag')?.append(element('span',' · اختيار آلي','selection-note'));
-  const remaining = unique.filter(story=>story!==lead);
+  const remaining = list.filter(story=>story!==lead);
   const highlights = remaining.length >= 6 ? remaining.slice(0,3) : [];
   const front = element('div','','private-front');
   front.append(hero);
@@ -633,7 +633,6 @@ function renderFeed(announceCount = true) {
   }
   target.append(front,sections);
   if(grid.childElementCount) target.append(element('h2','أحدث الأخبار','unified-heading'),controls,grid);
-  $('count').textContent = number.format(unique.length) + ' خبر';
 }
 
 function readingModes(story) {
@@ -965,16 +964,37 @@ async function load(path, validate) {
   if (!response?.ok) throw new Error(path);
   const data = await response.json();
   if (!validate(data)) throw new Error(path);
+  if (response.headers.has('X-Zamen-Offline')) cachedDatasets.add(path);
   return data;
 }
 
-function showUpdated(datasets) {
-  const latest = Math.max(...datasets.map(data => Date.parse(data?.updated_at) || 0));
-  if (latest <= 0) return;
-  const target = $('updated');
-  target.dateTime = new Date(latest).toISOString();
-  target.textContent = 'آخر تحديث ' + shortDate.format(latest) + '، ' + clock.format(latest);
-  target.hidden = false;
+const cachedDatasets = new Set();
+const NEWS_STALE_MS = 2 * 60 * 60 * 1000;
+
+function showFreshness(datasets) {
+  const now = Date.now();
+  const storyDates = items.filter(isDiscoverable).map(story => Date.parse(story.published_at))
+    .filter(date => Number.isFinite(date) && date <= now + 5 * 60 * 1000);
+  const newest = Math.max(...storyDates);
+  const updated = Math.max(...datasets.map(data => Date.parse(data?.updated_at) || 0));
+  for (const [id, label, date] of [
+    ['newest', 'أحدث خبر', newest], ['updated', 'تحديث البيانات', updated]
+  ]) {
+    if (!Number.isFinite(date) || date <= 0) continue;
+    const time = $(id);
+    time.dateTime = new Date(date).toISOString();
+    time.textContent = label + ' ' + shortDate.format(date) + '، ' + clock.format(date);
+    time.hidden = false;
+  }
+  const messages = [];
+  if (cachedDatasets.has('data/news.json') || cachedDatasets.has('data/sheets-news.json')) {
+    messages.push('تعذّر تحديث بعض الأخبار. تُعرض النسخة المحفوظة.');
+  }
+  if (!Number.isFinite(newest)) messages.push('حداثة الأخبار غير معروفة.');
+  else if (now - newest > NEWS_STALE_MS) messages.push('أحدث خبر مضى عليه أكثر من ساعتين.');
+  const notice = $('freshness');
+  notice.textContent = messages.join(' ');
+  notice.hidden = !messages.length;
 }
 
 async function initialize() {
@@ -1017,7 +1037,7 @@ async function initialize() {
     .sort((a, b) => (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
   loaded = true;
   editionStamp = [rss.value?.updated_at, sheets.value?.updated_at, items.length].join('|');
-  showUpdated([rss.value, sheets.value]);
+  showFreshness([rss.value, sheets.value]);
   renderNav();
   if (articleId) {
     announce('');

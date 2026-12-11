@@ -1,6 +1,6 @@
-const CACHE = 'zamen-v17';
+const CACHE = 'zamen-v19';
 const SHELL = [
-  './index.html', './styles.css?v=16', './app.js?v=16', './manifest.webmanifest', './icon.svg',
+  './index.html', './styles.css?v=19', './app.js?v=19', './manifest.webmanifest', './icon.svg',
   './icon-180.png', './icon-192.png', './icon-512.png',
   './fonts/plex-ar-regular.woff2', './fonts/plex-ar-semibold.woff2', './fonts/naskh-ar.woff2'
 ];
@@ -58,6 +58,14 @@ self.addEventListener('activate', event => {
   })());
 });
 
+async function cachedData(cache, request, fallback) {
+  const saved = await cache.match(request);
+  if (!saved) return fallback;
+  const headers = new Headers(saved.headers);
+  headers.set('X-Zamen-Offline', '1');
+  return new Response(saved.body, {status: saved.status, headers});
+}
+
 self.addEventListener('fetch', event => {
   const {request} = event;
   const url = new URL(request.url);
@@ -77,14 +85,14 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {
-        const response = await fetch(request);
+        const response = await fetch(request, {cache: 'no-cache'});
         if (await validData(response, url.href)) {
           try { await cache.put(request, response.clone()); } catch {}
           return response;
         }
-        return (await cache.match(request)) || response;
+        return cachedData(cache, request, response);
       } catch {
-        return (await cache.match(request)) || Response.error();
+        return cachedData(cache, request, Response.error());
       }
     })());
   } else if (shellURLs.has(url.href)) {
