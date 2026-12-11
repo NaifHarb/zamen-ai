@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from news_review import canonical_url, collect, timestamp
+from news_review import canonical_url, collect, enrich, timestamp
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -66,6 +66,20 @@ class NewsReviewTest(unittest.TestCase):
             self.assertEqual(next_day["requests_today"], 1)
             self.assertEqual(json.loads((Path(temporary) / "review-news.json").read_text())["items"][0]["id"], "legacy")
             self.assertGreaterEqual(run("enrich", now + timedelta(days=3))["pending_expired"], 1)
+
+    def test_expansion_and_bounded_backlog(self):
+        base = json.loads((FIXTURES / "seed.json").read_text())
+        now = timestamp("2026-12-11T10:00:00Z")
+        items, counts = collect(FIXTURES, base, now, False)
+        self.assertEqual(counts["feed_missing"], 3)
+        self.assertTrue(any(item["source"] == "9to5Mac" for item in items))
+        state = {}
+        calls = []
+        enrich(items, state, now, 1, 1, False,
+               lambda item, attempt: calls.append(item["id"]) or {}, lambda: None)
+        self.assertEqual(calls, ["legacy"])
+        self.assertEqual(len(state["queue"]), 1)
+        self.assertEqual(state["queue"]["legacy"]["reason"], "invalid_response")
 
     def test_cli_refuses_repository_destination(self):
         result = subprocess.run([

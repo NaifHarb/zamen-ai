@@ -162,7 +162,9 @@ def enqueue(items, queue, now, politics_only, capacity, counts):
             counts["pending_invalid_timestamp"] += 1
             continue
         task = queue.get(item["id"])
-        if task and task["status"] == "expired":
+        if task and (task["status"] == "expired" or task["attempts"] >= 5):
+            if task["status"] != "expired":
+                task.update(status="expired", reason="attempt_limit")
             counts["pending_expired"] += 1
             continue
         if now - published > timedelta(hours=48):
