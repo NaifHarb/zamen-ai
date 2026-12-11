@@ -20,10 +20,10 @@ const base = titles.map((title_ar, index) => ({
 }));
 const duplicate = {...base[0], id: 'legacy-variant', article_url: base[0].article_url + '?utm_source=feed'};
 const itemWithMarkup = {...base[7], title_ar: 'خبر <img src=x onerror=alert(1)>', article_url: 'javascript:alert(1)'};
-const dataset = (version = 1) => ({
+const dataset = (version = 1, preview = false) => ({
   updated_at: new Date().toISOString(),
   items: [{...base[0], title_ar: version === 2 ? 'البرلمان ينشر تحديثاً جديداً' : base[0].title_ar},
-    ...base.slice(1, 7), itemWithMarkup, duplicate],
+    ...base.slice(1, 7), preview ? base[7] : itemWithMarkup, duplicate],
 });
 const mime = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css',
   '.json':'application/json', '.png':'image/png', '.woff2':'font/woff2',
@@ -43,7 +43,7 @@ function createServer(preview = false) {
       if (state.failed && pathname === '/data/sheets-news.json') {
         response.end('{"items":[null]}');
       } else if (pathname === '/data/sheets-news.json') {
-        response.end(JSON.stringify(dataset(state.version)));
+        response.end(JSON.stringify(dataset(state.version, preview)));
       } else {
         response.end(pathname === '/data/news.json' ? '{"items":[]}' : '{}');
       }
@@ -90,6 +90,15 @@ async function test() {
           runOnly: {type:'tag', values:['wcag2a','wcag2aa','wcag21aa']}
         })).violations.map(({id,nodes}) => [id, nodes.map(node => node.target)])), []);
         if (width === 820) {
+          await page.keyboard.press('Tab');
+          assert.equal(await page.evaluate(() => document.activeElement.textContent), 'انتقل إلى المحتوى');
+          await page.keyboard.press('Enter');
+          assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+          await page.locator('.private-sections').getByRole('link', {name:'الذكاء الاصطناعي', exact:true}).click();
+          await page.getByRole('heading', {name:'الذكاء الاصطناعي', exact:true}).waitFor();
+          assert.equal(await page.locator('#news .story').count(), 1);
+          await page.goto(origin);
+          await page.locator('.featured .story-link').waitFor();
           await page.locator('#searchToggle').click();
           await page.locator('#search').fill('مباحثات');
           await page.locator('#searchPanel').evaluate(form => form.requestSubmit());
@@ -101,6 +110,15 @@ async function test() {
           await page.reload();
           await page.locator('.reader h1').waitFor();
           assert.equal(await page.locator('.reader-toolbar .bookmark').getAttribute('aria-pressed'), 'true');
+          await page.locator('.back').click();
+          await page.getByRole('heading', {name:'نتائج البحث'}).waitFor();
+          assert.equal(await page.locator('#search').inputValue(), 'مباحثات');
+          await page.goto(origin + '/?article=8');
+          await page.locator('.reader h1').waitFor();
+          assert.equal(await page.locator('.reader a[href^="javascript:"]').count(), 0);
+          await page.setViewportSize({width:390,height:844});
+          await page.evaluate(() => {document.documentElement.style.fontSize = '200%';});
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
         }
         assert.deepEqual(errors, []);
         console.log(width, colorScheme, 'RTL, layout, dedup, latest order, axe');
@@ -131,6 +149,21 @@ async function test() {
     await page.getByRole('heading', {name: 'البرلمان ينشر تحديثاً جديداً'}).first().waitFor();
     await page.getByText('تعذّر تحديث بعض الأخبار. تُعرض النسخة المحفوظة.', {exact:true}).waitFor();
     console.log('Legacy saved IDs, direct links, service-worker upgrade, malformed refresh fallback');
+    await context.close();
+
+    const stale = await browser.newPage({serviceWorkers:'block'});
+    await stale.clock.setFixedTime(Date.now() + 3 * 3600000);
+    state.failed = false;
+    await stale.goto(origin);
+    await stale.getByText('أحدث خبر مضى عليه أكثر من ساعتين.', {exact:true}).waitFor();
+    await stale.route('**/data/news.json', route => route.abort());
+    await stale.reload();
+    await stale.getByText('بعض الأخبار غير متاحة الآن.', {exact:true}).waitFor();
+    await stale.route('**/data/sheets-news.json', route => route.abort());
+    await stale.reload();
+    await stale.getByRole('button', {name:'إعادة المحاولة'}).waitFor();
+    console.log('Stale timestamp, partial dataset failure, total dataset failure');
+    await stale.close();
   } finally {
     await browser.close();
     server.close();
