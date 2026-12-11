@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T03:37:17.798584+00:00",
+  "updated_at": "2026-12-11T05:20:43.352307+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2573,6 +2573,21 @@
       "title_ar": "بوتين يقول إن غزو شرق أوكرانيا 'حتمي' بينما يسأل الروس عن موعد انتهاء الحرب",
       "summary_ar": "في مؤتمره السنوي المطول عبر الهاتف، تعهد الرئيس الروسي بوتين بمواصلة الحرب حتى تحقيق النصر، معتبراً أن السيطرة على شرق أوكرانيا أمر حتمي.",
       "detailed_ar": "أكد الرئيس الروسي، خلال مكالمته الهاتفية السنوية المطولة، تعهده بمواصلة الحرب الدائرة حتى تحقيق النصر. ويأتي هذا التصريح في وقت يسأل فيه المواطنون الروس عن موعد انتهاء الحرب، بينما شدد الزعيم الروسي على أن غزو شرق أوكرانيا يُعد أمراً 'حتمياً'.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "1404fd2528955dc1cd99d7e8",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss",
+      "original_title": "Israeli PM Gadi Eisenkot chairs first cabinet meeting after ousting Netanyahu",
+      "excerpt": "The former military chief vowed to \"change the course\" of the country after replacing Israel's longest-serving prime minister, and was congratulated by Trump.",
+      "published_at": "Fri, 11 Dec 2026 04:22:31 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "رئيس الوزراء الإسرائيلي غادي آيزنكوت يرأس أول اجتماع للحكومة بعد إطاحته بنتنياهو",
+      "summary_ar": "تعهد رئيس الوزراء الإسرائيلي الجديد غادي آيزنكوت بتغيير مسار البلاد عقب إطاحته بنتنياهو، وتلقى تهنئة من ترامب.",
+      "detailed_ar": "ترأس رئيس الوزراء الإسرائيلي الجديد، غادي آيزنكوت، وهو رئيس سابق للجيش، أول اجتماع لحكومته بعد إطاحته بنتنياهو الذي يعد أطول رؤساء وزراء إسرائيل بقاءً في السلطة. وقد تعهد آيزنكوت بتغيير مسار البلاد، وتلقى تهاني من الرئيس الأمريكي ترامب على توليه المنصب.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
