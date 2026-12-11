@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T12:07:39.420177+00:00",
+  "updated_at": "2026-12-11T13:59:34.885511+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2633,6 +2633,36 @@
       "title_ar": "ما مصير نتنياهو السياسي بعد تشكيل الحكومة الجديدة في إسرائيل؟ - الغارديان",
       "summary_ar": "تناولت الصحف البريطانية تشكيل الحكومة الإسرائيلية ومصير نتنياهو السياسي، إضافة إلى تسريب تقييم عسكري يحذر من مهاجمة إيران دون تخطيط، ونقاش بشأن عودة مدانين بريطانيين من العراق.",
       "detailed_ar": "سلطت جولة الصحف البريطانية الضوء على قضايا الشرق الأوسط، حيث شملت الاهتمامات تساؤلات حول مصير رئيس الوزراء الإسرائيلي بنيامين نتنياهو السياسي عقب تشكيل الحكومة الإسرائيلية الجديدة. كما تطرقت التغطية إلى تسريب تقييم عسكري يحذر من شن هجوم على إيران غياب التخطيط المكثف، فضلاً عن إثارة النقاش حول مسألة عودة مواطنين بريطانيين مدانين من السجون العراقية.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "72478cf7fc76db5015f52e82",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
+      "original_title": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv",
+      "excerpt": "Sources tell the BBC that Brig Gen Serhi Sirchenko was killed and the bombing is being classed as a \"terrorist act\".",
+      "published_at": "Fri, 11 Dec 2026 13:33:39 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "سيارة مفخخة تقتل ثلاثة من كبار العسكريين الأوكرانيين في وسط كييف",
+      "summary_ar": "مقتل ثلاثة من كبار العسكريين الأوكرانيين، بينهم العميد سيرحي سirchenko، في تفجير سيارة بوسط كييف تُصنف على أنها عمل إرهابي.",
+      "detailed_ar": "أفادت مصادر لهيئة الإذاعة البريطانية (بي بي سي) بأن العميد سيرحي سirchenko قُتل جراء تفجير سيارة استهدف ثلاثة من كبار الشخصيات العسكرية الأوكرانية في وسط العاصمة كييف. وأوضحت المصادر ذاتها أن التفجير يتم تصنيفه على أنه \"عمل إرهابي\".",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "801e61d3358db9db4ce984a5",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cm894225d17zo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Eritreans flee to the mountains as military call-up intensifies",
+      "excerpt": "The authorities are doubling down on a military call-up - targeting school dropouts and those in their 70s.",
+      "published_at": "Fri, 11 Dec 2026 08:02:42 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "إريتريون يفرون إلى الجبال مع تصاعد التجنيد العسكري",
+      "summary_ar": "السلطات الإريترية تكثف حملة التجنيد العسكري لتشمل المتسربين من المدارس ومن هم في العقد السابع من العمر، مما دفع المواطنين للفرار نحو الجبال.",
+      "detailed_ar": "تشهد إريتريا فرار السكان نحو الجبال في ظل تكثف السلطات لجهود التجنيد العسكري. ووفقاً للبيانات المتاحة، تستهدف الحملة المتسربين من المدارس فضلاً عن الأشخاص الذين تبلغ أعمارهم في سبعينياتهم.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
