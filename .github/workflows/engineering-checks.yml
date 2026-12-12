@@ -20,4 +20,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s scripts -p 'test_news*.py'
+      - run: python scripts/sync_sheets_classifier.py --check
       - run: node --test scripts/test_sheets_sync.cjs

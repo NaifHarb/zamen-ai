@@ -11,7 +11,7 @@ const endpoint = 'https://api.github.com/repos/NaifHarb/zamen-ai/contents/data/s
 const branchEndpoint = 'https://api.github.com/repos/NaifHarb/zamen-ai/git/ref/heads/main';
 const fixtureRows = [
   ['title','category','source','date','summary','url'],
-  ['عنوان','سياسة','المصدر','2026-12-06','خلاصة الخبر','https://example.com/new']
+  ['تحديث تقني حول أندرويد','سياسة','المصدر','2026-12-06','خلاصة الخبر','https://example.com/new']
 ];
 const article = (id, published_at = '2026-11-29') => ({id, published_at, summary_ar:'خبر'});
 const response = (code, body) => ({getResponseCode:()=>code,getContentText:()=>JSON.stringify(body)});
@@ -23,8 +23,12 @@ const readSteps = (items, head=sha('a'), blob=sha('b')) => [
   [endpoint+'?ref='+head, 'raw+json', 200, {items}]
 ];
 
-function runtime(steps, rows=fixtureRows) {
-  const writes=[], logs=[];
+function runtime(steps, rows=fixtureRows, options={}) {
+  const writes=[], logs=[], calls=[];
+  const props = options.props || new Map([
+    ['GITHUB_TOKEN','test-token'], ['SHEET_ID','test-sheet'],
+    ['ZAMEN_WRITE_ENABLED','true'], ['ZAMEN_APPROVED_SOURCES','{"example.com":"summary"}']
+  ]);
   let released=0;
   const sandbox = vm.createContext({
     UrlFetchApp:{fetch:(url, req)=>{
@@ -38,7 +42,15 @@ function runtime(steps, rows=fixtureRows) {
       return response(status,body);
     }},
     LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>released++})},
-    PropertiesService:{getScriptProperties:()=>({getProperty:()=> 'test-value'})},
+    Date:class extends Date {static now(){return Date.parse('2026-12-12T02:00:00Z');}},
+    PropertiesService:{getScriptProperties:()=>({
+      getProperty:key=>props.get(key),setProperty:(key,value)=>props.set(key,value)
+    })},
+    LanguageApp:{translate:(text,from,to)=>{
+      assert.equal(from,''); assert.equal(to,'ar');
+      calls.push(text);
+      return options.translate?.(text) || '';
+    }},
     SpreadsheetApp:{openById:()=>({getSheetByName:()=>({getDataRange:()=>({getValues:()=>structuredClone(rows)})})})},
     Utilities:{DigestAlgorithm:{SHA_256:'sha256'},Charset:{UTF_8:'utf8'},
       computeDigest:(algo,data)=>[...crypto.createHash(algo).update(data).digest()],
@@ -46,7 +58,7 @@ function runtime(steps, rows=fixtureRows) {
     console:{log:msg=>logs.push(JSON.parse(msg))}
   });
   vm.runInContext(source,sandbox);
-  return {sync:sandbox.syncZamen, preview:sandbox.previewZamenSync, writes, logs,
+  return {sync:sandbox.syncZamen, preview:sandbox.previewZamenSync, writes, logs, calls, props,
     done:()=>{assert.equal(steps.length,0);assert.equal(released,1);}};
 }
 
@@ -129,8 +141,89 @@ test('identical inputs do not trigger a write',()=>{
   const seed=JSON.parse(Buffer.from(seedRt.writes[0].content,'base64').toString('utf8')).items;
   const same=runtime(readSteps(seed));
   assert.equal(same.sync().changed,false);
+  assert.equal(same.logs[0].rejected.duplicate,1);
   assert.equal(same.writes.length,0);
   same.done();
+});
+
+test('mislabelled sports/economy are excluded and supported categories replace Politics',()=>{
+  const source='ناشر تجريبي', date='2026-12-11';
+  const rows=[fixtureRows[0],
+    ['ليبيا تسعى لاستضافة كأس الأمم الأفريقية','السياسة',source,date,'حكومتان تتنافسان على الحكم','https://example.com/sport'],
+    ['انخفاض أسعار النفط وسط آمال بانتهاء حرب','السياسة',source,date,'الكونغرس يناقش التطورات','https://example.com/economy'],
+    ['تحقيق في تسريب بيانات جوازات السفر','السياسة',source,date,'التحقيق يتناول اختراق أنظمة حكومية','https://example.com/cyber'],
+    ['البرلمان يناقش تعديلات قانون الانتخابات','أبل',source,date,'ناقش البرلمان تعديل القانون','https://example.com/politics']
+  ];
+  const rt=runtime([...readSteps([]),[endpoint,'json',200,{},'put']],rows);
+  assert.equal(rt.sync().rejected.outside_sections,2);
+  const items=JSON.parse(Buffer.from(rt.writes[0].content,'base64')).items;
+  assert.deepEqual(items.map(x=>x.category),['الأمن السيبراني','السياسة']);
+  rt.done();
+});
+
+test('preserve legacy IDs across tracking variants and skip disallowed or stale rows',()=>{
+  const row=fixtureRows[1], url=row[5];
+  const old={...article('legacy'),article_url:url+'?utm_source=old'};
+  const rows=[fixtureRows[0],[...row.slice(0,5),url+'?fbclid=new'],
+    [...row.slice(0,5),'https://unapproved.example/story'],
+    [row[0],row[1],row[2],'2026-11-01',row[4],url+'/old'],
+    [row[0],row[1],row[2],'2026-12-32',row[4],url+'/invalid']];
+  const rt=runtime(readSteps([old]),rows);
+  assert.deepEqual({...rt.sync().rejected},{source:1,date:2,duplicate:1});
+  assert.equal(rt.writes.length,0);
+  rt.done();
+});
+
+test('Arabic translation is opt-in, bounded and source-preserving',()=>{
+  const title='Apple unveils iPad display', summary='Apple announced a display for iPad.';
+  const rows=[fixtureRows[0],[title,'السياسة','Publisher','2026-12-11',summary,'https://example.com/ipad']];
+  const off=runtime(readSteps([]),rows);
+  assert.equal(off.sync().rejected.language_pending,1);
+  assert.deepEqual(off.calls,[]);
+  off.done();
+  const props=off.props;
+  props.set('ZAMEN_TRANSLATION_DAILY_LIMIT','2');
+  const preview=runtime(readSteps([]),rows,{props});
+  assert.equal(preview.preview().rejected.language_pending,1);
+  assert.deepEqual(preview.calls,[]);
+  assert.equal(props.has('ZAMEN_TRANSLATION_USAGE'),false);
+  preview.done();
+  const run=runtime([...readSteps([]),[endpoint,'json',200,{},'put']],rows,{props,
+    translate:text=>text===title?'أبل تكشف عن شاشة للآيباد':'أعلنت أبل عن شاشة للآيباد.'});
+  assert.equal(run.sync().added,1);
+  assert.deepEqual(run.calls,[title,summary]);
+  const [item]=JSON.parse(Buffer.from(run.writes[0].content,'base64')).items;
+  assert.equal(item.category,'أبل');
+  assert.equal(item.title_ar,'أبل تكشف عن شاشة للآيباد');
+  assert.equal(item.summary_ar,'أعلنت أبل عن شاشة للآيباد.');
+  assert.equal(item.source,'Publisher');
+  assert.equal(item.article_url,'https://example.com/ipad');
+  run.done();
+  const next=runtime(readSteps([]),rows,{props});
+  assert.equal(next.sync().rejected.language_pending,1);
+  assert.deepEqual(next.calls,[]);
+  next.done();
+});
+
+test('link-only approval never sends publisher text for translation or republishes the summary',()=>{
+  const rows=[fixtureRows[0],fixtureRows[1]];
+  const setup=runtime([]);
+  setup.props.set('ZAMEN_APPROVED_SOURCES','{"example.com":"link"}');
+  const rt=runtime([...readSteps([]),[endpoint,'json',200,{},'put']],rows,{props:setup.props});
+  assert.equal(rt.sync().added,1);
+  const [item]=JSON.parse(Buffer.from(rt.writes[0].content,'base64')).items;
+  assert.equal(item.content_basis,'source_link');
+  assert.equal(item.summary_ar,'اقرأ الخبر لدى المصدر الأصلي.');
+  assert.deepEqual(rt.calls,[]);
+  rt.done();
+});
+
+test('live writer is disabled until explicitly configured',()=>{
+  const setup=runtime([]);
+  setup.props.delete('ZAMEN_WRITE_ENABLED');
+  const rt=runtime([],fixtureRows,{props:setup.props});
+  assert.throws(rt.sync,/ZAMEN_WRITE_ENABLED/);
+  rt.done();
 });
 
 if (process.env.ZAMEN_SHEET_SNAPSHOT && process.env.ZAMEN_FEED_SNAPSHOT) {

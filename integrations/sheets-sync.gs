@@ -15,6 +15,8 @@ function runZamenSync_(preview) {
     const p = PropertiesService.getScriptProperties();
     const token = p.getProperty('GITHUB_TOKEN'), sheetId = p.getProperty('SHEET_ID');
     if (!token || !sheetId) throw new Error('Missing Script Properties');
+    if (!preview && p.getProperty('ZAMEN_WRITE_ENABLED') !== 'true')
+      throw new Error('ZAMEN_WRITE_ENABLED is required');
     const sheet = SpreadsheetApp.openById(sheetId).getSheetByName('Untitled');
     if (!sheet) throw new Error('Sheet Untitled not found');
     const rows = sheet.getDataRange().getValues();
@@ -22,23 +24,63 @@ function runZamenSync_(preview) {
     const headers = rows.shift().map(x=>String(x).trim().toLowerCase());
     const cols = fields.map(k=>headers.indexOf(k));
     if (cols.some(i=>i<0)) throw new Error('Invalid headers');
-    const items = new Map();
+    const sources = JSON.parse(p.getProperty('ZAMEN_APPROVED_SOURCES') || '{}');
+    if (!sources || typeof sources !== 'object' || Array.isArray(sources))
+      throw new Error('Invalid ZAMEN_APPROVED_SOURCES');
+    const now = Date.now();
+    const rejected = {};
+    const reject = reason => { rejected[reason] = (rejected[reason] || 0) + 1; };
+    const candidates = [];
     for (const row of rows) {
-      const [title,category,source,date,summary,url] = cols.map(i=>row[i]);
-      const s = x=>String(x??'').trim();
-      const link=s(url);
-      if (!/^https:\/\/[^\s]+$/i.test(link) || !s(title) || !s(summary) || !s(source)) continue;
-      const published = date instanceof Date ? Utilities.formatDate(date,'Asia/Riyadh','yyyy-MM-dd') : s(date);
-      if (!/^\d{4}-\d{2}-\d{2}/.test(published)) continue;
-      const id=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,link,Utilities.Charset.UTF_8).map(b=>('0'+((b+256)%256).toString(16)).slice(-2)).join('').slice(0,24);
-      items.set(id,{id,category:s(category).slice(0,100)||'أخرى',source:s(source).slice(0,150),article_url:link,title_ar:s(title).slice(0,400),summary_ar:s(summary),published_at:published,model:'gemini-task-mode'});
+      const [title,,source,date,summary,url] = cols.map(i=>row[i]);
+      const text = x=>String(x??'').trim();
+      const link = text(url);
+      const canonical = zamenUrlKey_(link);
+      const host = /^https:\/\/([^/?#]+)/i.exec(link)?.[1].toLowerCase();
+      const mode = host && Object.prototype.hasOwnProperty.call(sources, host) && sources[host];
+      if (!canonical || !['summary', 'link'].includes(mode)) { reject('source'); continue; }
+      const published = date instanceof Date ? Utilities.formatDate(date,'Asia/Riyadh','yyyy-MM-dd') : text(date);
+      const time = zamenPublishedTime_(published);
+      if (!Number.isFinite(time) || time > now + 5*60000 || now - time > 7*86400000) {
+        reject('date'); continue;
+      }
+      if (!text(title) || !text(source) || (mode === 'summary' && !text(summary))) {
+        reject('missing'); continue;
+      }
+      candidates.push({title:text(title), source:text(source), summary:text(summary), link, canonical, published, time, mode});
     }
-    if (!items.size) throw new Error('No valid articles');
-    return syncZamenFeed_(token, items, preview);
+    candidates.sort((a,b)=>b.time-a.time);
+    const translate = zamenTranslator_(p, now, preview);
+    const prepare = old => {
+      const seen = new Set(old.map(x=>zamenUrlKey_(x.article_url)).filter(Boolean));
+      const items = new Map();
+      for (const row of candidates) {
+        if (seen.has(row.canonical)) { reject('duplicate'); continue; }
+        const category = zamenCategory_(row.title, row.summary);
+        if (!category) { reject('outside_sections'); continue; }
+        const needsTranslation = row.mode === 'summary' ?
+          [row.title, row.summary].filter(text => !zamenArabic_(text)) : [];
+        if (needsTranslation.length && !translate.canTranslate(needsTranslation)) {
+          reject('language_pending'); continue;
+        }
+        const title = zamenArabic_(row.title) ? row.title : row.mode === 'summary' ? translate(row.title) : '';
+        const summary = row.mode === 'link' ? 'اقرأ الخبر لدى المصدر الأصلي.' :
+          zamenArabic_(row.summary) ? row.summary : translate(row.summary);
+        if (!zamenArabic_(title) || !zamenArabic_(summary)) { reject('language_pending'); continue; }
+        const id = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,row.canonical,Utilities.Charset.UTF_8)
+          .map(b=>('0'+((b+256)%256).toString(16)).slice(-2)).join('').slice(0,24);
+        items.set(id,{id,category,source:row.source.slice(0,150),article_url:row.link,
+          title_ar:title.slice(0,400),summary_ar:summary,published_at:row.published,
+          model:'gemini-task-mode',content_basis:row.mode === 'link' ? 'source_link' : 'approved_summary'});
+        seen.add(row.canonical);
+      }
+      return items;
+    };
+    return syncZamenFeed_(token, prepare, preview, rejected);
   } finally {lock.releaseLock();}
 }
 
-function syncZamenFeed_(token, incoming, preview) {
+function syncZamenFeed_(token, prepare, preview, rejected) {
   const repo = 'https://api.github.com/repos/NaifHarb/zamen-ai';
   const path = 'data/sheets-news.json';
   const branch = 'main';
@@ -47,7 +89,7 @@ function syncZamenFeed_(token, incoming, preview) {
   const get = (url, media, label) => {
     const response = UrlFetchApp.fetch(url, {
       headers:{...headers, Accept:'application/vnd.github'+(media ? '.'+media : '')+'+json'},
-      muteHttpExceptions:true
+      muteHttpExceptions:true, followRedirects:false
     });
     if (response.getResponseCode() !== 200)
       throw new Error('GitHub '+label+' HTTP '+response.getResponseCode());
@@ -72,13 +114,16 @@ function syncZamenFeed_(token, incoming, preview) {
         typeof x.published_at !== 'string') || new Set(old.map(x=>x.id)).size !== old.length)
       throw new Error('Invalid GitHub feed items');
 
+    for (const reason of ['duplicate', 'outside_sections', 'language_pending']) delete rejected[reason];
+    const incoming = prepare(old);
     const merged = new Map(old.map(x=>[x.id,x]));
     for (const [id,item] of incoming) merged.set(id,item);
-    const next = [...merged.values()].sort((a,b)=>b.published_at.localeCompare(a.published_at)).slice(0,500);
+    const dateOf = item => zamenPublishedTime_(item.published_at) || 0;
+    const next = incoming.size ? [...merged.values()].sort((a,b)=>dateOf(b)-dateOf(a)).slice(0,500) : old;
     const nextIds = new Set(next.map(x=>x.id));
     const oldIds = new Set(old.map(x=>x.id));
     const report = {
-      preview, head, existing:old.length, sheetValid:incoming.size, retained:next.length,
+      preview, head, rejected, existing:old.length, sheetValid:incoming.size, retained:next.length,
       added:next.filter(x=>!oldIds.has(x.id)).length,
       evicted:old.filter(x=>!nextIds.has(x.id)).length,
       sheetOutsideLimit:[...incoming.keys()].filter(id=>!nextIds.has(id)).length,
@@ -96,7 +141,7 @@ function syncZamenFeed_(token, incoming, preview) {
     const put = UrlFetchApp.fetch(endpoint, {
       method:'put', contentType:'application/json',
       headers:{...headers, Accept:'application/vnd.github+json'},
-      payload:JSON.stringify(payload), muteHttpExceptions:true
+      payload:JSON.stringify(payload), muteHttpExceptions:true, followRedirects:false
     });
     const code = put.getResponseCode();
     if (code===409 && attempt===0) continue; // Re-read and merge with the winner.
@@ -105,6 +150,97 @@ function syncZamenFeed_(token, incoming, preview) {
     return report;
   }
 }
+
+function zamenPublishedTime_(value) {
+  if (typeof value !== 'string') return NaN;
+  const match = /^(\d{4}-\d{2}-\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d))?$/.exec(value);
+  if (!match) return NaN;
+  const midnight = Date.parse(match[1]);
+  if (!Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0,10) !== match[1]) return NaN;
+  // Date-only sheet values denote the Riyadh calendar day.
+  return value.length === 10 ? midnight - 3*3600000 : Date.parse(value);
+}
+
+function zamenUrlKey_(link) {
+  const parts = /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)(\/[^?#\s\\]*)?(?:\?([^#\s\\]*))?(?:#[^\s\\]*)?$/i.exec(link || '');
+  if (!parts || /[\x00-\x20]/.test(link)) return null;
+  const params = (parts[3] || '').split('&').filter(Boolean);
+  const keys = params.map(part => {
+    try { return decodeURIComponent(part.split('=')[0]); } catch (_) { return ''; }
+  });
+  if (keys.some(key=>/^(?:signature|sig|token|expires|x-amz-.*|x-goog-.*)$/i.test(key))) return link;
+  const kept = params.filter((_,i)=>!/^(?:utm_.*|fbclid|gclid)$/i.test(keys[i]));
+  return 'https://'+parts[1].toLowerCase()+(parts[2] || '/')+(kept.length ? '?'+kept.join('&') : '');
+}
+
+function zamenArabic_(text) {
+  const arabic = text.match(/(?=\p{L})\p{Script=Arabic}/gu) || [];
+  const latin = text.match(/\p{Script=Latin}/gu) || [];
+  return arabic.length >= 3 && arabic.length >= latin.length;
+}
+
+function zamenTranslator_(properties, now, preview) {
+  const day = new Date(now).toISOString().slice(0,10);
+  const quotaKey = 'ZAMEN_TRANSLATION_USAGE';
+  const ledger = JSON.parse(properties.getProperty(quotaKey) || '{}');
+  let used = ledger.day === day ? ledger.used : 0;
+  const limit = Math.min(100, Number(properties.getProperty('ZAMEN_TRANSLATION_DAILY_LIMIT') || 0));
+  const memo = new Map();
+  const translate = text => {
+    if (memo.has(text)) return memo.get(text);
+    if (preview || !Number.isInteger(limit) || !Number.isInteger(used) || used < 0 ||
+        used >= limit || text.length > 4000) return '';
+    properties.setProperty(quotaKey, JSON.stringify({day, used:++used}));
+    let result = '';
+    try { result = String(LanguageApp.translate(text, '', 'ar') || '').trim(); }
+    catch (_) { used = limit; } // Stop this run after provider failure.
+    memo.set(text, result);
+    return result;
+  };
+  translate.canTranslate = texts => !preview && Number.isInteger(limit) &&
+    Number.isInteger(used) && used >= 0 && texts.every(text => text.length <= 4000) &&
+    used + new Set(texts.filter(text => !memo.has(text))).size <= limit;
+  return translate;
+}
+
+// BEGIN SHARED CLASSIFIER
+const zamenSignals_ = {
+  "السياسة": "\\b(?:elections?|referendum|parliament|congress|senate|sanctions?|ceasefire|war|diplomac\\w*|air\\s*strikes?|military|rebels?|deportation|prime minister|governor|government|nato|white house|president|trump|putin|geopolitic\\w*|foreign minister|trade talks|cabinet|peace talks|armed forces|crackdown|border dispute|human rights)\\b|انتخاب|استفتاء|برلمان|الكونغرس|مجلس الشيوخ|عقوبات|وقف (?:اطلاق )?النار|حرب|دبلوماس|غار(?:ة|ات)|عسكري|الحوثي|حماس|متمرد|رئيس الوزراء|الحكوم|الناتو|البيت الابيض|ترامب|بوتين|الرئيس|وزير الخارجي|مباحثات|فرق التفاوض|مفاوضات|الجيش|ترحيل|حقوق الانسان",
+  "الأمن السيبراني": "\\b(?:cyber[- ]?(?:security|risk|attack\\w*)|hackers?|ransomware|malware|zero[- ]day|vulnerabilit\\w*|cve-\\d+|phishing|data breach|credential\\w*|auth bypass|sql injection|vishing|security flaw|security tool|patching)\\b|سيبران|اختراق|برمجيات خبيث|ثغر(?:ة|ات)|فدي(?:ة|ه)|تسريب بيانات|تجاوز المصادق",
+  "تحديثات ChatGPT": "(?:\\bchatgpt\\b|\\bجي بي تي\\b).{0,55}(?:\\b(?:update\\w*|roll\\w*|launch\\w*|new feature)\\b|تحديث|اطلاق|ميزة)|(?:\\b(?:update\\w*|launch\\w*|new feature)\\b|تحديث|اطلاق|ميزة).{0,55}\\bchatgpt\\b",
+  "الذكاء الاصطناعي": "\\b(?:ai|artificial intelligence|chatgpt|openai|llms?|gpt-\\d+[\\w.]*|grok|gemini|claude|language models?|machine learning|ai agents?|neural network\\w*|model distillation|adversarial distillation)\\b|ذكاء الاصطناعي|ذكاء التوليدي|نموذج لغوي|نماذج لغوي|تعلم الالة|جي بي تي",
+  "أبل": "\\b(?:iphone|ipad|macbook|macos|ios|ipados|watchos|airpods|airtag|apple\\s+(?:watch|inc|vision|silicon|developer|intelligence|store|music)|safari browser)\\b|ايفون|ايباد|ماك بوك|ايربودز|ابل ووتش|شركة ابل",
+  "الاشتراكات الرقمية": "\\b(?:subscription (?:deals?|prices?|discounts?)|(?:youtube|spotify) premium|streaming subscription)\\b|الاشتراكات الرقمية|عرض اشتراك|تخفيض اشتراك|يوتيوب بريميوم",
+  "التقنية": "\\b(?:android|software|semiconductor\\w*|nvidia|gpu\\w*|huawei|silicon valley|chipmaker\\w*|linux|cloud computing|datacenter\\w*|data cent(?:er|re)\\w*|kubernetes|smartphone\\w*|robotics|telecom\\w*|browser update|processor\\w*|satellite internet)\\b|تقنيات|تقنية|اندرويد|هاتف ذكي|معالج|الرقائق|اشباه الموصلات|برمجي|الحوسبة|روبوت|مراكز البيانات"
+};
+const zamenOffTopic_ = new RegExp("\\b(?:asteroid|homo erectus|denisovans|beauty pageant|miss universe|superhero|marvel|football|world cup|dyslexia|narcissis\\w*|undertaker|film trailer|mental health tips)\\b|كويكب|عسر القراء|ملكة جمال|كاس الامم الافريقي|كرة القدم|الحانوتي|النرجسي|راحتك الذهني");
+const zamenPublicAffairs_ = new RegExp("\\b(?:elections?|referendum|parliament|sanctions?|ceasefire|war|military|diplomac\\w*|air\\s*strikes?|deportation|armed forces|foreign minister|peace talks|criminal court|public policy|economic policy|export controls?|trade talks|geopolitic\\w*|regulat\\w*)\\b|انتخاب|استفتاء|برلمان|عقوبات|وقف (?:اطلاق )?النار|حرب|عسكري|دبلوماس|غار(?:ة|ات)|ترحيل|الجيش|وزير الخارجي|المحكمة الجنائي|سياسة عام|لوائح|قواعد التصدير|مباحثات|مفاوضات");
+
+function zamenCategory_(title, summary) {
+  const normalize = text => text.normalize('NFKC').toLowerCase()
+    .replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا');
+  const headline = normalize(title);
+  const body = normalize(summary).slice(0,1600);
+  const sportsOrMarkets = /كاس (?:الامم|العالم)|كرة القدم|اسعار (?:النفط|الذهب)|البورص|الاسهم|(?:^|\W)(?:football|world cup|oil prices|stock market|gold prices)\b/.test(headline);
+  let result = null;
+  let best = 2;
+  for (const [section, source] of Object.entries(zamenSignals_)) {
+    const pattern = new RegExp(source, 'g');
+    const titleHits = new Set(headline.match(pattern) || []).size;
+    const bodyHits = new Set(body.match(pattern) || []).size;
+    // An unsupported sports/markets headline does not inherit politics from context.
+    let score = 4 * Math.min(titleHits, 3) + Math.min(bodyHits, 3);
+    if (section === 'السياسة') {
+      if (sportsOrMarkets) continue;
+      if (zamenPublicAffairs_.test(headline)) score += 2;
+      else if (!(titleHits && (bodyHits || zamenPublicAffairs_.test(body))) ||
+               zamenOffTopic_.test(headline)) continue;
+    }
+    if (score > best) { best = score; result = section; }
+  }
+  return result;
+}
+// END SHARED CLASSIFIER
 
 function installZamenTrigger(){
   syncZamen();
