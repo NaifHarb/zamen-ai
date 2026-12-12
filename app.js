@@ -89,8 +89,23 @@ function rssUrgent(story) {
   return story.rss_category === 'السياسة' && /^(?:breaking(?: news)?\b|عاجل(?:\s|:|：|\|))/iu.test(title.trim()) &&
     age >= 0 && age <= 6 * 3600000 && wordCount(story.excerpt) >= 35 && wordCount(story.summary_ar) >= 35;
 }
+function mostlyArabic(value) {
+  const text = String(value || '');
+  const arabic = (text.match(/(?=\p{L})\p{Script=Arabic}/gu) || []).length;
+  return arabic >= 3 && arabic >= (text.match(/\p{Script=Latin}/gu) || []).length;
+}
+
 function isDiscoverable(story) {
-  if (!Object.hasOwn(story, 'rss_category')) return wordCount(story.summary_ar || story.detailed_ar) >= 80;
+  if (!mostlyArabic(story.title_ar) || !mostlyArabic(story.summary_ar || story.detailed_ar)) return false;
+  if (!Object.hasOwn(story, 'rss_category')) {
+    if (['approved_summary', 'source_link'].includes(story.content_basis)) {
+      const published = Date.parse(story.published_at);
+      return Number.isFinite(published) && published <= Date.now() + 5 * 60000 &&
+        Date.now() - published <= 7 * 86400000 && safe(story.article_url) &&
+        categories.slice(1, -1).some(([name]) => name === story.category);
+    }
+    return wordCount(story.summary_ar || story.detailed_ar) >= 80;
+  }
   if (story.rss_category !== 'السياسة') return false;
   return rssUrgent(story) || (wordCount(story.excerpt) >= 120 &&
     wordCount(story.detailed_ar || story.summary_ar) >= 150);
@@ -650,7 +665,7 @@ function readingModes(story) {
     const label = /gemini/i.test(story.model || '') ? 'تغطية Gemini الموسّعة' : 'التغطية الموسّعة';
     modes.push({id: 'coverage', label, text: story.detailed_ar, note: basis + '. النص المنشور متاح لدى المصدر.'});
   }
-  if (story.summary_ar) modes.push({id: 'summary', label: rssUrgent(story) ? 'تحديث عاجل مختصر' : 'ملخص الخبر', text: story.summary_ar, note: 'ملخص للمادة المنشورة لدى المصدر.'});
+  if (story.summary_ar && story.content_basis !== 'source_link') modes.push({id: 'summary', label: rssUrgent(story) ? 'تحديث عاجل مختصر' : 'ملخص الخبر', text: story.summary_ar, note: 'ملخص للمادة المنشورة لدى المصدر.'});
   if (story.excerpt) modes.push({id: 'rss', label: 'مقتطف RSS', text: story.excerpt, note: 'مقتطف من موجز الناشر.'});
   return modes;
 }

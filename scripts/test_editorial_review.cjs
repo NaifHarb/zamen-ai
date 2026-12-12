@@ -13,17 +13,22 @@ const titles = [
   'البرلمان يناقش مشروع القانون في جلسة علنية', 'تحديثات جديدة لخدمات الاشتراك الرقمي'
 ];
 const base = titles.map((title_ar, index) => ({
-  id: String(index + 1), title_ar, summary_ar: summary,
+  id: String(index + 1), title_ar,
+  summary_ar: index === 2 ? 'راجع التقرير تطور البحث في الذكاء الاصطناعي.' : summary,
+  ...(index === 2 ? {content_basis:'approved_summary'} : {}),
   source: 'مصدر تجريبي', category: index === 2 ? 'الذكاء الاصطناعي' : 'السياسة',
   article_url: 'https://publisher.example/story/' + (index + 1),
   published_at: new Date(Date.now() - (index + 1) * 60000).toISOString(),
 }));
 const duplicate = {...base[0], id: 'legacy-variant', article_url: base[0].article_url + '?utm_source=feed'};
-const itemWithMarkup = {...base[7], title_ar: 'خبر <img src=x onerror=alert(1)>', article_url: 'javascript:alert(1)'};
+const itemWithMarkup = {...base[7], title_ar: 'خبر تجريبي لاختبار عرض النص كما ورد <img src=x onerror=alert(1)>',
+  article_url: 'javascript:alert(1)'};
+const english = {...base[7], id:'legacy-english', title_ar:'Apple announces another technology update',
+  article_url:'https://publisher.example/english'};
 const dataset = (version = 1, preview = false) => ({
   updated_at: new Date().toISOString(),
   items: [{...base[0], title_ar: version === 2 ? 'البرلمان ينشر تحديثاً جديداً' : base[0].title_ar},
-    ...base.slice(1, 7), preview ? base[7] : itemWithMarkup, duplicate],
+    ...base.slice(1, 7), preview ? base[7] : itemWithMarkup, duplicate, ...(preview ? [] : [english])],
 });
 const mime = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css',
   '.json':'application/json', '.png':'image/png', '.woff2':'font/woff2',
@@ -56,7 +61,7 @@ function createServer(preview = false) {
     }
     response.setHeader('Content-Type', mime[path.extname(file)]);
     let body = fs.readFileSync(path.join(root, file));
-    if (file === 'sw.js' && state.version === 1) body = body.toString().replace('zamen-v19', 'zamen-v18');
+    if (file === 'sw.js' && state.version === 1) body = body.toString().replace('zamen-v20', 'zamen-v19');
     response.end(body);
   });
   return {server, state};
@@ -81,6 +86,9 @@ async function test() {
         assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
         assert.equal(await page.locator('html').evaluate(node => node.classList.contains('dark')), colorScheme === 'dark');
         assert.equal(await page.locator('#news article.story').count(), 8);
+        assert.equal(await page.locator('#news [data-story-id="legacy-english"]').count(), 0);
+        const manifest = await (await page.request.get(origin + '/manifest.webmanifest')).json();
+        assert.equal(manifest.name, 'زامن');
         assert.deepEqual(await page.locator('.unified-feed .story').evaluateAll(nodes => nodes.map(node => Number(node.dataset.storyId))),
           (await page.locator('.unified-feed .story').evaluateAll(nodes => nodes.map(node => Number(node.dataset.storyId)))).sort((a, b) => a - b));
         assert.equal(await page.locator('#news img[src="x"]').count(), 0);
@@ -139,11 +147,11 @@ async function test() {
     assert.equal(await page.locator('.reader-toolbar .bookmark').getAttribute('aria-pressed'), 'true');
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.waitForFunction(() => navigator.serviceWorker.controller);
-    assert.equal(await page.evaluate(() => caches.has('zamen-v18')), true);
+    assert.equal(await page.evaluate(() => caches.has('zamen-v19')), true);
     state.version = 2;
     await page.goto(origin);
     await page.getByRole('heading', {name: 'البرلمان ينشر تحديثاً جديداً'}).first().waitFor();
-    await page.waitForFunction(async () => await caches.has('zamen-v19') && !(await caches.has('zamen-v18')));
+    await page.waitForFunction(async () => await caches.has('zamen-v20') && !(await caches.has('zamen-v19')));
     state.failed = true;
     await page.reload();
     await page.getByRole('heading', {name: 'البرلمان ينشر تحديثاً جديداً'}).first().waitFor();
