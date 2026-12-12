@@ -1,0 +1,8 @@
+<rss version="2.0"><channel>
+  <item><title>الحكومة تناقش مشروع القانون في البرلمان</title><link>https://publisher.example/politics/one?utm_source=rss</link><pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate><description>ناقش البرلمان مشروع القانون.</description></item>
+  <item><title>الحكومة تناقش مشروع القانون في البرلمان</title><link>https://publisher.example/politics/one?fbclid=tracking</link><pubDate>2026-12-11T09:00:00Z</pubDate></item>
+  <item><title>الحكومة تناقش مشروع القانون في البرلمان المصري</title><link>https://publisher.example/politics/two</link><pubDate>2026-12-11T09:10:00Z</pubDate></item>
+  <item><title>اختبار التاريخ</title><link>https://publisher.example/invalid</link><pubDate>yesterday</pubDate></item>
+  <item><title>اختبار المستقبل</title><link>https://publisher.example/future</link><pubDate>2026-12-11T11:00:00Z</pubDate></item>
+  <item><title>اختبار الرابط</title><link>javascript:alert(1)</link><pubDate>2026-12-11T09:00:00Z</pubDate></item>
+</channel></rss>
