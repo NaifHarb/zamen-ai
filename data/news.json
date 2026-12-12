@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T02:17:48.350487+00:00",
+  "updated_at": "2026-12-12T03:48:52.703560+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2738,6 +2738,21 @@
       "title_ar": "روسيا وأوكرانيا تبديان موافقتهما على وقف لإطلاق النار خلال فترة عيد الميلاد بوساطة من ترامب",
       "summary_ar": "أبدت موسكو وكييف موافقة مبدئية على مقترح أمريكي لوقف إطلاق النار بمناسبة عيد الميلاد ورأس السنة، إثر اتصالات أجراها الرئيس دونالد ترامب.",
       "detailed_ar": "أفادت التغطية بأن موسكو وكييف أبديتا موافقتيهما المبدئيتين على مقترح أمريكي يهدف إلى وقف إطلاق النار بمناسبة عيدي الميلاد ورأس السنة. وجاء ذلك عقب اتصالات منفصلة أجراها الرئيس دونالد ترامب مع كل من نظيريه الروسي والأوكراني.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "ca87558896d427adb8536ce8",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss",
+      "original_title": "Senate passes funding bill to avert US government shutdown",
+      "excerpt": "The Senate has voted in favour of spending legislation already passed by the House, sending the bill to President Trump.",
+      "published_at": "Sat, 12 Dec 2026 02:16:56 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "مجلس الشيوخ يقر مشروع قانون تمويل لتجنب إغلاق الحكومة الأمريكية",
+      "summary_ar": "صوت مجلس الشيوخ لصالح تشريع للإنفاق أره مجلس النواب مسبقاً، ليتم إرسال المشروع إلى الرئيس ترامب.",
+      "detailed_ar": "صوت مجلس الشيوخ لصالح تشريع للإنفاق كان مجلس النواب قد أقره مسبقاً، مما أدى إلى إرسال مشروع القانون إلى الرئيس ترامب بهدف تجنب إغلاق الحكومة الأمريكية.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
     }
