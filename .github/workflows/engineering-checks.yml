@@ -15,3 +15,42 @@ jobs:
       - run: node --check app.js
       - run: node --check sw.js
       - run: node --test tests/reliability.test.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Browser regression (isolated fixtures)
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              for (const viewport of [{width: 390, height: 844}, {width: 1024, height: 768}, {width: 1440, height: 900}]) {
+                const context = await browser.newContext({viewport, serviceWorkers: 'block'});
+                const page = await context.newPage();
+                const errors = [];
+                page.on('pageerror', e => errors.push(e.message));
+                const story = {id:'fixture-1', title_ar:'اختبار أخبار التقنية', summary_ar:'ملخص عربي للاختبار', source:'مصدر اختبار', published_at:new Date().toISOString(), url:'https://example.com/story', category:'التقنية'};
+                await page.route('**/data/*.json', route => route.fulfill({json: /sheets-news|\/news\.json/.test(route.request().url()) ? {items: route.request().url().includes('sheets-news') ? [story] : [], updated_at:new Date().toISOString()} : {}}));
+                await page.route(/^https?:\/\/(?!127\.0\.0\.1:8765)/, route => route.abort());
+                await page.goto('http://127.0.0.1:8765/', {waitUntil:'domcontentloaded'});
+                await page.locator('#feed[aria-busy="false"]').waitFor();
+                assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+                const headline = page.locator('[data-open-story="fixture-1"].story-link').first();
+                await headline.waitFor();
+                const bookmark = page.locator('[data-bookmark="fixture-1"]').first();
+                await bookmark.click();
+                assert.equal(await bookmark.getAttribute('aria-pressed'), 'true');
+                await page.reload();
+                await bookmark.waitFor();
+                assert.equal(await bookmark.getAttribute('aria-pressed'), 'true');
+                await headline.click();
+                await page.locator('#reader:not([hidden]) h1').waitFor();
+                assert.match(await page.locator('#reader h1').innerText(), /اختبار أخبار التقنية/);
+                assert.deepEqual(errors, []);
+                await context.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e => { console.error(e); process.exitCode = 1; });
+          JS
