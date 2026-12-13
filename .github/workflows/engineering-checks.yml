@@ -31,7 +31,7 @@ jobs:
                 const page = await context.newPage();
                 const errors = [];
                 page.on('pageerror', e => errors.push(e.message));
-                const story = {id:'fixture-1', title_ar:'اختبار أخبار التقنية', summary_ar:'ملخص عربي للاختبار', source:'مصدر اختبار', published_at:new Date().toISOString(), url:'https://example.com/story', category:'التقنية'};
+                const story = {id:'fixture-1', title_ar:'اختبار أخبار التقنية', summary_ar:Array(10).fill('هذا نص عربي اصطناعي لاختبار عرض الأخبار وفق شروط التحرير المعتمدة.').join(' '), source:'مصدر اختبار', published_at:new Date().toISOString(), article_url:'https://example.com/story', category:'التقنية'};
                 await page.route('**/data/*.json', route => route.fulfill({json: /sheets-news|\/news\.json/.test(route.request().url()) ? {items: route.request().url().includes('sheets-news') ? [story] : [], updated_at:new Date().toISOString()} : {}}));
                 await page.route(/^https?:\/\/(?!127\.0\.0\.1:8765)/, route => route.abort());
                 await page.goto('http://127.0.0.1:8765/', {waitUntil:'domcontentloaded'});
@@ -39,6 +39,7 @@ jobs:
                 assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
                 const headline = page.locator('[data-open-story="fixture-1"].story-link').first();
                 await headline.waitFor();
+                console.log('Feed rendered at', viewport.width, viewport.height);
                 const bookmark = page.locator('[data-bookmark="fixture-1"]').first();
                 await bookmark.click();
                 assert.equal(await bookmark.getAttribute('aria-pressed'), 'true');
@@ -49,6 +50,7 @@ jobs:
                 await page.locator('#reader:not([hidden]) h1').waitFor();
                 assert.match(await page.locator('#reader h1').innerText(), /اختبار أخبار التقنية/);
                 assert.deepEqual(errors, []);
+                console.log('Browser regression passed at', viewport.width, viewport.height);
                 await context.close();
               }
             } finally { await browser.close(); }
