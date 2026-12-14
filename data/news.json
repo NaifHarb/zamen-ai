@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T23:02:29.443674+00:00",
+  "updated_at": "2026-12-14T10:38:19.591017+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2890,6 +2890,76 @@
       "detailed_ar": "شهدت العاصمة اللبنانية بيروت ومناطق في جنوب لبنان، يوم الأحد، احتجاجات نظمها مناصرون لحزب الله، وذلك بالتزامن مع دخول المواجهة مع الحكومة والقوى الأمنية يومها الثالث عشر. وتأتي هذه الاحتجاجات على خلفية قرار إحالة قضية شحنة متفجرات تخص حزب الله إلى المجلس العدلي.",
       "content_basis": "rss_excerpt",
       "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "430c7a1516a0a6ed005a0262",
+      "source": "BBC Arabic",
+      "article_url": "https://www.bbc.com/arabic/articles/cjg469eq9242o?at_medium=RSS&at_campaign=rss",
+      "original_title": "ترامب يلتقي آيزنكوت الأسبوع المقبل، والحكومة الإسرائيلية تقر تشكيل لجنة تحقيق \"بإخفاقات هجوم السابع من أكتوبر\"",
+      "excerpt": "يستقبل الرئيس الأمريكي دونالد ترامب غادي آيزنكوت في فلوريدا الأسبوع المقبل، في أول لقاء بينهما منذ تولّي آيزنكوت رئاسة الوزراء في إسرائيل خلفاً لبنيامين نتنياهو، بحسب ما علمت بي بي سي.",
+      "published_at": "Mon, 14 Dec 2026 09:53:13 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "ترامب يلتقي آيزنكوت الأسبوع المقبل، والحكومة الإسرائيلية تقر تشكيل لجنة تحقيق \"بإخفاقات هجوم السابع من أكتوبر\"",
+      "summary_ar": "الرئيس الأمريكي دونالد ترامب يستقبل غادي آيزنكوت في فلوريدا الأسبوع المقبل في أول لقاء بينهما بعد توليه رئاسة الوزراء في إسرائيل خلفاً لبنيامين نتنياهو، بالتزامن مع إقرار الحكومة الإسرائيلية تشكيل لجنة تحقيق.",
+      "detailed_ar": "علمت بي بي سي أن الرئيس الأمريكي دونالد ترامب سيستقبل غادي آيزنكوت في ولاية فلوريدا الأسبوع المقبل، في أول لقاء يجمعهما منذ تولّي آيزنكوت منصبه في رئاسة الوزراء في إسرائيل خلفاً لبنيامين نتنياهو. وفي السياق ذاته، أقرّت الحكومة الإسرائيلية تشكيل لجنة تحقيق بشأن \"إخفاقات هجوم السابع من أكتوبر\".",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "76e5792500549eb407b530f9",
+      "source": "BBC Arabic",
+      "article_url": "https://www.bbc.com/arabic/articles/cr3wgjdevl2do?at_medium=RSS&at_campaign=rss",
+      "original_title": "رئيس الوزراء البريطاني يتعهّد بمواجهة بوتين إذا حضر الأخير قمة العشرين",
+      "excerpt": "رئيس الوزراء البريطاني يرفض فكرة مقاطعة المحادثات، معتبراً أنها لن تكون سوى \"لفتة رمزية\"، وقال إن البقاء في القاعة هو \"الموقف الأقوى\"",
+      "published_at": "Mon, 14 Dec 2026 04:38:55 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة"
+    },
+    {
+      "id": "d6174dd29332604f21f16bec",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
+      "original_title": "Burnham says he will call out Putin if he joins G20 via video",
+      "excerpt": "The prime minister says he will demand an immediate ceasefire in Ukraine in any meeting with the Russian president.",
+      "published_at": "Mon, 14 Dec 2026 09:15:49 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "بيرنهام يقول إنه سيواجه بوتين إذا انضم عبر الفيديو إلى قمة العشرين",
+      "summary_ar": "رئيس الوزراء يؤكد أنه سيطالب بوقف فورـي لإطلاق النار في أوكرانيا خلال أي اجتماع مع الرئيس الروسي.",
+      "detailed_ar": "صرح رئيس الوزراء بأنه سيقوم بمواجهة وتفنيد موقف بوتين إذا شارك الأخير عبر الفيديو في اجتماعات مجموعة العشرين (G20)، مؤكداً أنه سيطالب بوقف فوري لإطلاق النار في أوكرانيا في حال عقد أي اجتماع مع الرئيس الروسي.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "0b0cfa385be18bb5dad20f3d",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cqn7046m1k77o?at_medium=RSS&at_campaign=rss",
+      "original_title": "Trump to host new Israeli PM in Florida next week",
+      "excerpt": "It will be the first meeting with Trump the since the former military chief won enough support from Israeli MPs to form a government on Thursday.",
+      "published_at": "Mon, 14 Dec 2026 05:17:58 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة"
+    },
+    {
+      "id": "33946a4068058edefdfd730b",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/c6p9d3n7981ro?at_medium=RSS&at_campaign=rss",
+      "original_title": "Israel's new foreign minister says suffering of Gazans is 'human tragedy'",
+      "excerpt": "In his first major speech, Yair Lapid says the plight of Palestinians in the Strip \"contributed nothing to Israel's security\".",
+      "published_at": "Sun, 13 Dec 2026 18:45:13 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة"
+    },
+    {
+      "id": "25aad6f57aa5e4a1718cc7b2",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/cwj3kdx61ln8o?at_medium=RSS&at_campaign=rss",
+      "original_title": "Canada's former Prime Minister Paul Martin dies aged 88",
+      "excerpt": "Prime Minister Mark Carney said Martin \"was devoted to his country and leaves an extraordinary legacy of public service\".",
+      "published_at": "Mon, 14 Dec 2026 01:08:02 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة"
     }
   ]
 }
