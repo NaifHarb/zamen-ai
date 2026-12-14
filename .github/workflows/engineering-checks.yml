@@ -56,3 +56,37 @@ jobs:
             } finally { await browser.close(); }
           })().catch(e => { console.error(e); process.exitCode = 1; });
           JS
+
+      - name: Service worker offline recovery (real Chromium)
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              const context = await browser.newContext();
+              const page = await context.newPage();
+              await page.goto('http://127.0.0.1:8766/', {waitUntil:'domcontentloaded'});
+              await page.evaluate(() => navigator.serviceWorker.register('./sw.js'));
+              await page.waitForFunction(() => !!navigator.serviceWorker.controller, {timeout: 30000});
+              const result = await page.evaluate(async () => {
+                const response = await fetch('./data/news.json');
+                return {ok: response.ok, data: await response.json()};
+              });
+              assert.equal(result.ok, true);
+              assert.ok(Array.isArray(result.data.items));
+              await context.setOffline(true);
+              await page.reload({waitUntil:'domcontentloaded'});
+              assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+              const offline = await page.evaluate(async () => {
+                const response = await fetch('./data/news.json');
+                return {ok: response.ok, data: await response.json()};
+              });
+              assert.equal(offline.ok, true);
+              assert.deepEqual(offline.data, result.data);
+              await context.close();
+            } finally { await browser.close(); }
+          })().catch(e => { console.error(e); process.exitCode = 1; });
+          JS
