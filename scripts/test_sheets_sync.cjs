@@ -158,7 +158,7 @@ test('identical inputs do not trigger a write',()=>{
   same.done();
 });
 
-test('mislabelled sports/economy are excluded and supported categories replace Politics',()=>{
+test('sports stay excluded and topic evidence routes beyond Politics',()=>{
   const source='ناشر تجريبي', date='2026-12-11';
   const rows=[fixtureRows[0],
     ['ليبيا تسعى لاستضافة كأس الأمم الأفريقية','السياسة',source,date,'حكومتان تتنافسان على الحكم','https://example.com/sport'],
@@ -167,9 +167,9 @@ test('mislabelled sports/economy are excluded and supported categories replace P
     ['البرلمان يناقش تعديلات قانون الانتخابات','أبل',source,date,'ناقش البرلمان تعديل القانون','https://example.com/politics']
   ];
   const rt=runtime([...readSteps([]),[endpoint,'json',200,{},'put']],rows);
-  assert.equal(rt.sync().rejected.outside_sections,2);
+  assert.equal(rt.sync().rejected.outside_sections,1);
   const items=JSON.parse(Buffer.from(rt.writes[0].content,'base64')).items;
-  assert.deepEqual(items.map(x=>x.category),['الأمن السيبراني','السياسة']);
+  assert.deepEqual(items.map(x=>x.category),['الاقتصاد','الأمن السيبراني','السياسة']);
   rt.done();
 });
 
@@ -204,6 +204,52 @@ test('FTC routing keeps digital subscriptions and public enforcement in distinct
     'الاشتراكات الرقمية','السياسة','السياسة','التقنية','الأمن السيبراني','الأمن السيبراني'
   ]);
   rt.done();
+});
+
+test('editable source approvals gate both new sections before classification',()=>{
+  const row = (title,label,summary,url,date='2026-12-11')=>[title,label,'مصدر تجريبي',date,summary,url];
+  const rows = [fixtureRows[0],
+    row('ارتفاع التضخم وتراجع الناتج المحلي','Economic News','أظهرت البيانات تغير مستويات التضخم','https://markets.example/inflation'),
+    row('الرياض توسع شبكة النقل العام','Saudi News','أعلنت البلدية إضافة مسارات جديدة','https://local.example/metro'),
+    row('زيادة حركة التجارة هذا الشهر','الاقتصاد / تجارة','أعلن البنك المركزي بيانات جديدة','https://markets.example/trade'),
+    row('Riyadh opens new metro stations','Saudi News','افتتحت البلدية محطات جديدة','https://local.example/english'),
+    row('الرياض تستضيف محادثات وقف إطلاق النار','الأخبار السعودية','بحث الوفد شروط الاتفاق','https://local.example/talks'),
+    row('افتتاح حديقة عامة في القاهرة','Saudi News','افتتحت البلدية الحديقة في مصر','https://local.example/unrelated'),
+    row('تراجع أسعار النفط في الأسواق','Economy','تراجع السعر خلال التداول','https://www.bbc.com/news/test'),
+    row('افتتاح مراكز صحية في جدة','Saudi News','أعلن المستشفى افتتاح المراكز','https://news.un.org/test'),
+    row('أسعار الأسهم السعودية ترتفع','Saudi News','أنهت السوق جلسة التداول','https://local.example/stocks'),
+    row('تقرير التضخم في أكتوبر','Economy','نُشرت البيانات الرسمية','https://markets.example/stale','2026-12-01'),
+    row('الرياض توسع شبكة النقل العام','Saudi News','أعلنت البلدية إضافة مسارات جديدة','https://local.example/metro?utm_source=feed'),
+    row('افتتاح مركز صحي جديد في جدة','Saudi News','أعلنت البلدية افتتاح المركز','https://www.local.example/wrong-subdomain')
+  ];
+  const props = runtime([]).props;
+  props.set('ZAMEN_APPROVED_SOURCES','{"markets.example":"summary"}');
+  const initial = runtime(readSteps([]),rows,{props});
+  assert.equal(initial.preview().added,2);
+  initial.done();
+
+  props.set('ZAMEN_APPROVED_SOURCES','{"markets.example":"summary","LOCAL.EXAMPLE":"summary"}');
+  props.set('ZAMEN_TRANSLATION_DAILY_LIMIT','1');
+  const updated = runtime([...readSteps([]),[endpoint,'json',200,{},'put']],rows,{props,
+    translate:()=> 'الرياض تفتتح محطات مترو جديدة'});
+  const report = updated.sync();
+  assert.equal(report.added,6);
+  assert.deepEqual({...report.rejected},{source:3,date:1,outside_sections:1,duplicate:1});
+  const {items} = JSON.parse(Buffer.from(updated.writes[0].content,'base64'));
+  assert.deepEqual(items.map(item=>item.category),[
+    'الاقتصاد','الأخبار السعودية','الاقتصاد','الأخبار السعودية','السياسة','الاقتصاد'
+  ]);
+  updated.done();
+});
+
+test('reject malformed source approvals before GitHub requests',()=>{
+  for (const value of ['{', '[]', 'null', '{"*.example.com":"link"}', '{"https://example.com":"summary"}',
+    '{"example.com":"allow"}', '{"example.com":"link","EXAMPLE.com":"summary"}']) {
+    const rt = runtime([]);
+    rt.props.set('ZAMEN_APPROVED_SOURCES',value);
+    assert.throws(rt.preview,/Invalid ZAMEN_APPROVED_SOURCES/);
+    rt.done();
+  }
 });
 
 test('sheet-local calendar cells preserve their day and timestamps retain their freshness',()=>{

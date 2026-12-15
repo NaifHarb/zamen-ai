@@ -7,7 +7,8 @@ const articleId = params.get('article');
 const categories = [
   ['الرئيسية', 'home'], ['السياسة', 'globe'], ['الذكاء الاصطناعي', 'spark'],
   ['التقنية', 'cpu'], ['أبل', 'device'], ['الأمن السيبراني', 'shield'],
-  ['تحديثات ChatGPT', 'chat'], ['الاشتراكات الرقمية', 'layers'], ['المحفوظات', 'bookmark']
+  ['تحديثات ChatGPT', 'chat'], ['الاشتراكات الرقمية', 'layers'],
+  ['الاقتصاد', 'layers'], ['الأخبار السعودية', 'globe'], ['المحفوظات', 'bookmark']
 ];
 const home = categories[0][0];
 const homeLabel = 'الأخبار';
@@ -111,9 +112,18 @@ function isDiscoverable(story) {
     wordCount(story.detailed_ar || story.summary_ar) >= 150);
 }
 
+const sectionAliases = new Map([
+  ...['الاقتصاد', 'اقتصاد', 'اقتصاد واعمال', 'economy', 'economic news', 'business', 'markets', 'finance']
+    .map(name => [name, 'الاقتصاد']),
+  ...['الاخبار السعودية', 'السعودية', 'اخبار السعودية', 'اخبار سعودية', 'saudi arabia', 'saudi news', 'saudi arabian news']
+    .map(name => [name, 'الأخبار السعودية'])
+]);
+
 function group(story) {
   if (Object.hasOwn(story, 'rss_category')) return story.rss_category || 'من الأرشيف';
   const name = story.category || 'أخرى';
+  const label = normalize(name.split(/[/|]/, 1)[0]).trim().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ');
+  if (sectionAliases.has(label)) return sectionAliases.get(label);
   if (/سياس/.test(name)) return 'السياسة';
   if (/اشتراك|عروض/.test(name)) return 'الاشتراكات الرقمية';
   if (/ChatGPT/i.test(name)) return 'تحديثات ChatGPT';
@@ -330,7 +340,9 @@ $('search').onkeydown = event => {
 
 const title = story => story.title_ar || story.original_title || 'خبر';
 const articleURL = story => route({article: String(story.id), section: category, q: query});
-const normalize = value => value.toLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0640]/g, '').replace(/[أإآ]/g, 'ا');
+function normalize(value) {
+  return value.toLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا');
+}
 
 function filtered() {
   const needle = normalize(query);

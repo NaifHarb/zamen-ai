@@ -61,7 +61,7 @@ function createServer(preview = false) {
     }
     response.setHeader('Content-Type', mime[path.extname(file)]);
     let body = fs.readFileSync(path.join(root, file));
-    if (file === 'sw.js' && state.version === 1) body = body.toString().replace('zamen-v21', 'zamen-v19');
+    if (file === 'sw.js' && state.version === 1) body = body.toString().replace('zamen-v22', 'zamen-v19');
     response.end(body);
   });
   return {server, state};
@@ -159,13 +159,41 @@ async function test() {
     state.version = 2;
     await page.goto(origin);
     await page.getByRole('heading', {name: 'البرلمان ينشر تحديثاً جديداً'}).first().waitFor();
-    await page.waitForFunction(async () => await caches.has('zamen-v21') && !(await caches.has('zamen-v19')));
+    await page.waitForFunction(async () => await caches.has('zamen-v22') && !(await caches.has('zamen-v19')));
     state.failed = true;
     await page.reload();
     await page.getByRole('heading', {name: 'البرلمان ينشر تحديثاً جديداً'}).first().waitFor();
     await page.getByText('تعذّر تحديث بعض الأخبار. تُعرض النسخة المحفوظة.', {exact:true}).waitFor();
     console.log('Legacy saved IDs, direct links, service-worker upgrade, malformed refresh fallback');
     await context.close();
+
+    const sectionPage = await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});
+    const economy = {...base[2], id:'economy', category:'الاقتصاد',
+      title_ar:'ارتفاع التضخم وتراجع الناتج المحلي', article_url:'https://publisher.example/economy'};
+    const saudi = {...base[2], id:'saudi', category:'الأخبار السعودية',
+      title_ar:'الرياض توسع شبكة النقل العام', article_url:'https://publisher.example/saudi'};
+    const expired = {...saudi, id:'expired', article_url:'https://publisher.example/expired',
+      published_at:new Date(Date.now() - 8 * 86400000).toISOString()};
+    await sectionPage.route('**/data/sheets-news.json', route => route.fulfill({json:{
+      items:[...base,economy,saudi,expired], updated_at:new Date().toISOString()
+    }}));
+    for (const [story, alias, keyword] of [[economy,'Economy','التضخم'],[saudi,'Saudi News','النقل']]) {
+      await sectionPage.goto(origin);
+      await sectionPage.locator('#bottom').getByRole('button', {name:'الأقسام', exact:true}).click();
+      await sectionPage.locator('#sectionsNav').getByRole('link', {name:story.category, exact:true}).click();
+      await sectionPage.getByRole('heading', {name:story.category, exact:true}).waitFor();
+      assert.deepEqual(await sectionPage.locator('#news .story').evaluateAll(cards=>cards.map(card=>card.dataset.storyId)),[story.id]);
+      assert.equal(await sectionPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+      await sectionPage.goto(origin + '/?category=' + encodeURIComponent(alias) + '&q=' + encodeURIComponent(keyword));
+      await sectionPage.getByRole('heading', {name:'نتائج البحث'}).waitFor();
+      assert.deepEqual(await sectionPage.locator('#news .story').evaluateAll(cards=>cards.map(card=>card.dataset.storyId)),[story.id]);
+      await sectionPage.locator('#news .story-link').click();
+      await sectionPage.getByRole('heading', {name:story.title_ar, exact:true}).waitFor();
+    }
+    await sectionPage.goto(origin + '/?article=expired');
+    await sectionPage.getByRole('heading', {name:expired.title_ar, exact:true}).waitFor();
+    await sectionPage.close();
+    console.log('Economy and Saudi sections, mobile drawer, bilingual filters, search scope, expiry and direct links');
 
     const stale = await browser.newPage({serviceWorkers:'block'});
     await stale.clock.setFixedTime(Date.now() + 3 * 3600000);
