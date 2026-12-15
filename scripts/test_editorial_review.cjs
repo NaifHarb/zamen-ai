@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {chromium, webkit, devices} = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const summary = 'ناقش البرلمان مشروع القانون خلال جلسته وراجع الأعضاء أثر التغييرات المقترحة. '.repeat(11);
@@ -61,7 +61,7 @@ function createServer(preview = false) {
     }
     response.setHeader('Content-Type', mime[path.extname(file)]);
     let body = fs.readFileSync(path.join(root, file));
-    if (file === 'sw.js' && state.version === 1) body = body.toString().replace('zamen-v20', 'zamen-v19');
+    if (file === 'sw.js' && state.version === 1) body = body.toString().replace('zamen-v22', 'zamen-v19');
     response.end(body);
   });
   return {server, state};
@@ -71,12 +71,19 @@ async function test() {
   const {server, state} = createServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = 'http://127.0.0.1:' + server.address().port;
-  const browser = await chromium.launch({executablePath: process.env.ZAMEN_CHROMIUM_PATH || '/usr/bin/chromium'});
+  const useWebKit = process.env.ZAMEN_BROWSER === 'webkit';
+  const browser = useWebKit ? await webkit.launch() :
+    await chromium.launch({executablePath: process.env.ZAMEN_CHROMIUM_PATH || '/usr/bin/chromium'});
   try {
     const axe = require.resolve('axe-core/axe.min.js');
     for (const [width, height] of [[320,700], [390,844], [820,1180], [1180,820], [1440,900]]) {
       for (const colorScheme of ['light', 'dark']) {
-        const context = await browser.newContext({viewport: {width, height}, colorScheme, serviceWorkers: 'block'});
+        const profile = {
+          320: 'iPhone SE', 390: 'iPhone 13', 820: 'iPad Air', 1180: 'iPad Air landscape', 1440: 'Desktop Safari'
+        }[width];
+        const context = await browser.newContext({
+          ...(useWebKit ? devices[profile] : {}), viewport: {width, height}, colorScheme, serviceWorkers: 'block'
+        });
         await context.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
         const page = await context.newPage();
         const errors = [];
@@ -86,6 +93,7 @@ async function test() {
         assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
         assert.equal(await page.locator('html').evaluate(node => node.classList.contains('dark')), colorScheme === 'dark');
         assert.equal(await page.locator('#news article.story').count(), 8);
+        assert.equal(await page.locator('.private-highlights h2').textContent(), 'مختارات');
         assert.equal(await page.locator('#news [data-story-id="legacy-english"]').count(), 0);
         const manifest = await (await page.request.get(origin + '/manifest.webmanifest')).json();
         assert.equal(manifest.name, 'زامن');
@@ -151,13 +159,41 @@ async function test() {
     state.version = 2;
     await page.goto(origin);
     await page.getByRole('heading', {name: 'البرلمان ينشر تحديثاً جديداً'}).first().waitFor();
-    await page.waitForFunction(async () => await caches.has('zamen-v20') && !(await caches.has('zamen-v19')));
+    await page.waitForFunction(async () => await caches.has('zamen-v22') && !(await caches.has('zamen-v19')));
     state.failed = true;
     await page.reload();
     await page.getByRole('heading', {name: 'البرلمان ينشر تحديثاً جديداً'}).first().waitFor();
     await page.getByText('تعذّر تحديث بعض الأخبار. تُعرض النسخة المحفوظة.', {exact:true}).waitFor();
     console.log('Legacy saved IDs, direct links, service-worker upgrade, malformed refresh fallback');
     await context.close();
+
+    const sectionPage = await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});
+    const economy = {...base[2], id:'economy', category:'الاقتصاد',
+      title_ar:'ارتفاع التضخم وتراجع الناتج المحلي', article_url:'https://publisher.example/economy'};
+    const saudi = {...base[2], id:'saudi', category:'الأخبار السعودية',
+      title_ar:'الرياض توسع شبكة النقل العام', article_url:'https://publisher.example/saudi'};
+    const expired = {...saudi, id:'expired', article_url:'https://publisher.example/expired',
+      published_at:new Date(Date.now() - 8 * 86400000).toISOString()};
+    await sectionPage.route('**/data/sheets-news.json', route => route.fulfill({json:{
+      items:[...base,economy,saudi,expired], updated_at:new Date().toISOString()
+    }}));
+    for (const [story, alias, keyword] of [[economy,'Economy','التضخم'],[saudi,'Saudi News','النقل']]) {
+      await sectionPage.goto(origin);
+      await sectionPage.locator('#bottom').getByRole('button', {name:'الأقسام', exact:true}).click();
+      await sectionPage.locator('#sectionsNav').getByRole('link', {name:story.category, exact:true}).click();
+      await sectionPage.getByRole('heading', {name:story.category, exact:true}).waitFor();
+      assert.deepEqual(await sectionPage.locator('#news .story').evaluateAll(cards=>cards.map(card=>card.dataset.storyId)),[story.id]);
+      assert.equal(await sectionPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+      await sectionPage.goto(origin + '/?category=' + encodeURIComponent(alias) + '&q=' + encodeURIComponent(keyword));
+      await sectionPage.getByRole('heading', {name:'نتائج البحث'}).waitFor();
+      assert.deepEqual(await sectionPage.locator('#news .story').evaluateAll(cards=>cards.map(card=>card.dataset.storyId)),[story.id]);
+      await sectionPage.locator('#news .story-link').click();
+      await sectionPage.getByRole('heading', {name:story.title_ar, exact:true}).waitFor();
+    }
+    await sectionPage.goto(origin + '/?article=expired');
+    await sectionPage.getByRole('heading', {name:expired.title_ar, exact:true}).waitFor();
+    await sectionPage.close();
+    console.log('Economy and Saudi sections, mobile drawer, bilingual filters, search scope, expiry and direct links');
 
     const stale = await browser.newPage({serviceWorkers:'block'});
     await stale.clock.setFixedTime(Date.now() + 3 * 3600000);

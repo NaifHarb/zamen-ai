@@ -17,29 +17,34 @@ function runZamenSync_(preview) {
     if (!token || !sheetId) throw new Error('Missing Script Properties');
     if (!preview && p.getProperty('ZAMEN_WRITE_ENABLED') !== 'true')
       throw new Error('ZAMEN_WRITE_ENABLED is required');
-    const sheet = SpreadsheetApp.openById(sheetId).getSheetByName('Untitled');
+    const sources = zamenApprovedSources_(p.getProperty('ZAMEN_APPROVED_SOURCES'));
+    const book = SpreadsheetApp.openById(sheetId);
+    const sheet = book.getSheetByName('Untitled');
     if (!sheet) throw new Error('Sheet Untitled not found');
     const rows = sheet.getDataRange().getValues();
     const fields = ['title','category','source','date','summary','url'];
     const headers = rows.shift().map(x=>String(x).trim().toLowerCase());
     const cols = fields.map(k=>headers.indexOf(k));
     if (cols.some(i=>i<0)) throw new Error('Invalid headers');
-    const sources = JSON.parse(p.getProperty('ZAMEN_APPROVED_SOURCES') || '{}');
-    if (!sources || typeof sources !== 'object' || Array.isArray(sources))
-      throw new Error('Invalid ZAMEN_APPROVED_SOURCES');
     const now = Date.now();
     const rejected = {};
+    const sourceRejections = new Map();
     const reject = reason => { rejected[reason] = (rejected[reason] || 0) + 1; };
     const candidates = [];
     for (const row of rows) {
-      const [title,,source,date,summary,url] = cols.map(i=>row[i]);
+      const [title,label,source,date,summary,url] = cols.map(i=>row[i]);
       const text = x=>String(x??'').trim();
       const link = text(url);
       const canonical = zamenUrlKey_(link);
-      const host = /^https:\/\/([^/?#]+)/i.exec(link)?.[1].toLowerCase();
-      const mode = host && Object.prototype.hasOwnProperty.call(sources, host) && sources[host];
-      if (!canonical || !['summary', 'link'].includes(mode)) { reject('source'); continue; }
-      const published = date instanceof Date ? Utilities.formatDate(date,'Asia/Riyadh','yyyy-MM-dd') : text(date);
+      const host = canonical && /^https:\/\/([^/?#]+)/i.exec(link)[1].toLowerCase();
+      const mode = sources.get(host);
+      if (!mode) {
+        reject('source');
+        const key = host || '(invalid URL)';
+        sourceRejections.set(key, (sourceRejections.get(key) || 0) + 1);
+        continue;
+      }
+      const published = zamenSheetDate_(date, book);
       const time = zamenPublishedTime_(published);
       if (!Number.isFinite(time) || time > now + 5*60000 || now - time > 7*86400000) {
         reject('date'); continue;
@@ -47,16 +52,17 @@ function runZamenSync_(preview) {
       if (!text(title) || !text(source) || (mode === 'summary' && !text(summary))) {
         reject('missing'); continue;
       }
-      candidates.push({title:text(title), source:text(source), summary:text(summary), link, canonical, published, time, mode});
+      candidates.push({title:text(title), label:text(label), source:text(source), summary:text(summary), link, canonical, published, time, mode});
     }
     candidates.sort((a,b)=>b.time-a.time);
     const translate = zamenTranslator_(p, now, preview);
     const prepare = old => {
       const seen = new Set(old.map(x=>zamenUrlKey_(x.article_url)).filter(Boolean));
       const items = new Map();
+      const ids = new Set(old.map(x=>x.id));
       for (const row of candidates) {
         if (seen.has(row.canonical)) { reject('duplicate'); continue; }
-        const category = zamenCategory_(row.title, row.summary);
+        const category = zamenCategory_(row.title, row.summary, row.label);
         if (!category) { reject('outside_sections'); continue; }
         const needsTranslation = row.mode === 'summary' ?
           [row.title, row.summary].filter(text => !zamenArabic_(text)) : [];
@@ -69,6 +75,8 @@ function runZamenSync_(preview) {
         if (!zamenArabic_(title) || !zamenArabic_(summary)) { reject('language_pending'); continue; }
         const id = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,row.canonical,Utilities.Charset.UTF_8)
           .map(b=>('0'+((b+256)%256).toString(16)).slice(-2)).join('').slice(0,24);
+        if (ids.has(id)) { reject('duplicate'); continue; }
+        ids.add(id);
         items.set(id,{id,category,source:row.source.slice(0,150),article_url:row.link,
           title_ar:title.slice(0,400),summary_ar:summary,published_at:row.published,
           model:'gemini-task-mode',content_basis:row.mode === 'link' ? 'source_link' : 'approved_summary'});
@@ -76,11 +84,30 @@ function runZamenSync_(preview) {
       }
       return items;
     };
-    return syncZamenFeed_(token, prepare, preview, rejected);
+    const topRejectedHosts = [...sourceRejections].sort((a,b)=>b[1]-a[1]).slice(0,20);
+    return syncZamenFeed_(token, prepare, preview, rejected, topRejectedHosts);
   } finally {lock.releaseLock();}
 }
 
-function syncZamenFeed_(token, prepare, preview, rejected) {
+function zamenApprovedSources_(property) {
+  const invalid = () => new Error('Invalid ZAMEN_APPROVED_SOURCES: use a JSON object of exact hostnames and link or summary modes');
+  let config;
+  try { config = JSON.parse(property || '{}'); }
+  catch (_) { throw invalid(); }
+  if (!config || typeof config !== 'object' || Array.isArray(config)) throw invalid();
+
+  const sources = new Map();
+  const domain = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+  for (const [key, mode] of Object.entries(config)) {
+    const host = key.toLowerCase();
+    if (host.length > 253 || !domain.test(host) || sources.has(host) ||
+        !['summary', 'link'].includes(mode)) throw invalid();
+    sources.set(host, mode);
+  }
+  return sources;
+}
+
+function syncZamenFeed_(token, prepare, preview, rejected, topRejectedHosts) {
   const repo = 'https://api.github.com/repos/NaifHarb/zamen-ai';
   const path = 'data/sheets-news.json';
   const branch = 'main';
@@ -116,18 +143,11 @@ function syncZamenFeed_(token, prepare, preview, rejected) {
 
     for (const reason of ['duplicate', 'outside_sections', 'language_pending']) delete rejected[reason];
     const incoming = prepare(old);
-    const merged = new Map(old.map(x=>[x.id,x]));
-    for (const [id,item] of incoming) merged.set(id,item);
     const dateOf = item => zamenPublishedTime_(item.published_at) || 0;
-    const next = incoming.size ? [...merged.values()].sort((a,b)=>dateOf(b)-dateOf(a)).slice(0,500) : old;
-    const nextIds = new Set(next.map(x=>x.id));
-    const oldIds = new Set(old.map(x=>x.id));
+    const next = incoming.size ? [...old, ...incoming.values()].sort((a,b)=>dateOf(b)-dateOf(a)) : old;
     const report = {
-      preview, head, rejected, existing:old.length, sheetValid:incoming.size, retained:next.length,
-      added:next.filter(x=>!oldIds.has(x.id)).length,
-      evicted:old.filter(x=>!nextIds.has(x.id)).length,
-      sheetOutsideLimit:[...incoming.keys()].filter(id=>!nextIds.has(id)).length,
-      changed:JSON.stringify(old)!==JSON.stringify(next)
+      preview, head, rejected, topRejectedHosts, existing:old.length, sheetValid:incoming.size,
+      retained:next.length, added:incoming.size, evicted:0, changed:incoming.size > 0
     };
     if (preview || !report.changed) {
       console.log(JSON.stringify(report));
@@ -149,6 +169,14 @@ function syncZamenFeed_(token, prepare, preview, rejected) {
     console.log(JSON.stringify(report));
     return report;
   }
+}
+
+function zamenSheetDate_(value, book) {
+  if (!(value instanceof Date)) return String(value ?? '').trim();
+  if (!Number.isFinite(value.getTime())) return '';
+  const local = Utilities.formatDate(value, book.getSpreadsheetTimeZone(), "yyyy-MM-dd'T'HH:mm:ss.SSS");
+  // A date-only cell is midnight in the sheet's time zone. Keep its calendar date.
+  return local.endsWith('T00:00:00.000') ? local.slice(0,10) : value.toISOString();
 }
 
 function zamenPublishedTime_(value) {
@@ -216,29 +244,68 @@ const zamenSignals_ = {
 const zamenOffTopic_ = new RegExp("\\b(?:asteroid|homo erectus|denisovans|beauty pageant|miss universe|superhero|marvel|football|world cup|dyslexia|narcissis\\w*|undertaker|film trailer|mental health tips)\\b|كويكب|عسر القراء|ملكة جمال|كاس الامم الافريقي|كرة القدم|الحانوتي|النرجسي|راحتك الذهني");
 const zamenPublicAffairs_ = new RegExp("\\b(?:elections?|referendum|parliament|sanctions?|ceasefire|war|military|diplomac\\w*|air\\s*strikes?|deportation|armed forces|foreign minister|peace talks|criminal court|public policy|economic policy|export controls?|trade talks|geopolitic\\w*|regulat\\w*)\\b|انتخاب|استفتاء|برلمان|عقوبات|وقف (?:اطلاق )?النار|حرب|عسكري|دبلوماس|غار(?:ة|ات)|ترحيل|الجيش|وزير الخارجي|المحكمة الجنائي|سياسة عام|لوائح|قواعد التصدير|مباحثات|مفاوضات");
 
-function zamenCategory_(title, summary) {
+const zamenCategoryLabels_ = {
+  'السياسة': ['سياسة', 'سياسة دولية', 'politics', 'international politics', 'public policy'],
+  'الأمن السيبراني': ['امن سيبراني', 'cybersecurity', 'cyber security'],
+  'تحديثات ChatGPT': ['تحديثات شات جي بي تي', 'chatgpt updates'],
+  'الذكاء الاصطناعي': ['ذكاء اصطناعي', 'ai', 'artificial intelligence'],
+  'أبل': ['ابل', 'apple'],
+  'الاشتراكات الرقمية': ['اشتراكات رقمية', 'digital subscriptions', 'subscriptions'],
+  'التقنية': ['تقنية', 'technology', 'tech'],
+  'الاقتصاد': ['اقتصاد', 'اقتصاد واعمال', 'economy', 'economic news', 'business', 'markets', 'finance'],
+  'الأخبار السعودية': ['السعودية', 'اخبار السعودية', 'اخبار سعودية', 'saudi arabia', 'saudi news', 'saudi arabian news']
+};
+
+function zamenCategory_(title, summary, label) {
   const normalize = text => text.normalize('NFKC').toLowerCase()
     .replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا');
   const headline = normalize(title);
   const body = normalize(summary).slice(0,1600);
-  const sportsOrMarkets = /كاس (?:الامم|العالم)|كرة القدم|اسعار (?:النفط|الذهب)|البورص|الاسهم|(?:^|\W)(?:football|world cup|oil prices|stock market|gold prices)\b/.test(headline);
+  if (zamenOffTopic_.test(headline) || /كاس (?:الامم|العالم)/.test(headline)) return null;
+  const markets = /اسعار (?:النفط|الذهب)|البورص|الاسهم|\b(?:oil prices|stock markets?|gold prices)\b/.test(headline);
+  const economy = /\b(?:econom(?:y|ic|ies)|inflation|interest rates?|gdp|central banks?|unemployment|financial markets?|stock exchange|bond yields?|budget deficit|corporate earnings|trade deficit|economic growth)\b|الاقتصاد|التضخم|اسعار الفائدة|الناتج المحلي|البنك المركزي|البطالة|الاسواق المالية|عجز الميزانية|ارباح الشركات|الميزان التجاري|النمو الاقتصادي/;
+  const saudi = /\b(?:saudi(?: arabia| arabian)?|riyadh|jeddah|makkah|mecca|madinah|dammam)\b|السعودي[ةه]?|الرياض(?![ية])|جد[ةه]|مك[ةه] المكرم[ةه]|المدين[ةه] المنور[ةه]|الدمام/;
+  const local = /\b(?:municipalit\w*|public services?|schools?|universit\w*|hospitals?|metro|railway|transport|public holidays?|weather|rainfall|housing|pilgrim\w*)\b|امان[ةه]|بلدي[ةه]|تعليم|مدارس|جامع[ةه]|مستشف|صحي[ةه]|مترو|الطرق|النقل|طقس|امطار|اسكان|الحجاج|المعتمرين/;
+  const saudiHeadline = saudi.test(headline);
+  const localHeadline = local.test(headline);
+
+  // Regulation of digital subscriptions belongs to subscriptions; other
+  // enforcement goes through topical scoring before the public-policy fallback.
+  const ftc = /\b(?:ftc|federal trade commission)\b|لجنة التجارة الفيدرالي[ةه]/.test(headline);
+  const digitalSubscription = /\brocket money\b|\b(?:app|digital|online|streaming|software)\b|تطبيق|رقمي|انترنت/.test(headline)
+    && /\bsubscriptions?\b|اشتراك/.test(headline);
+  if (ftc && digitalSubscription) return 'الاشتراكات الرقمية';
+  const ftcEnforcement = ftc &&
+    /\b(?:antitrust|competition|mergers?|acquisitions?|lawsuits?|settlements?|enforcement|orders?|complaints?|sues?|sued)\b|منافس[ةه]|استحواذ|اندماج|دعو[ى]|تسوي[ةه]|امر|اجراء|شكوى/.test(headline);
+
+  const normalizedLabel = normalize(label).split(/[/|]/, 1)[0].trim().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ');
+  const hint = Object.keys(zamenCategoryLabels_).find(section =>
+    normalize(section) === normalizedLabel || zamenCategoryLabels_[section].includes(normalizedLabel));
+  // Market stories stay in the economy even when the headline mentions a war or a politician.
+  if (markets) return 'الاقتصاد';
   let result = null;
   let best = 2;
   for (const [section, source] of Object.entries(zamenSignals_)) {
     const pattern = new RegExp(source, 'g');
     const titleHits = new Set(headline.match(pattern) || []).size;
     const bodyHits = new Set(body.match(pattern) || []).size;
-    // An unsupported sports/markets headline does not inherit politics from context.
     let score = 4 * Math.min(titleHits, 3) + Math.min(bodyHits, 3);
     if (section === 'السياسة') {
-      if (sportsOrMarkets) continue;
       if (zamenPublicAffairs_.test(headline)) score += 2;
-      else if (!(titleHits && (bodyHits || zamenPublicAffairs_.test(body))) ||
-               zamenOffTopic_.test(headline)) continue;
+      else if (!(titleHits && (bodyHits || zamenPublicAffairs_.test(body)))) continue;
     }
+    if (section === hint && score > 0) score += 1;
     if (score > best) { best = score; result = section; }
   }
-  return result;
+  if (result && result !== 'السياسة') return result;
+  if (ftcEnforcement) return 'السياسة';
+  if (economy.test(headline) || (hint === 'الاقتصاد' && economy.test(body))) return 'الاقتصاد';
+  if (!zamenPublicAffairs_.test(headline) &&
+      ((saudiHeadline && (localHeadline || local.test(body) || hint === 'الأخبار السعودية')) ||
+       (hint === 'الأخبار السعودية' && localHeadline && saudi.test(body)))) return 'الأخبار السعودية';
+  // Broad labels need evidence before routing a story to these sections.
+  if (['السياسة', 'الاقتصاد', 'الأخبار السعودية'].includes(hint)) return result;
+  return result || hint || null;
 }
 // END SHARED CLASSIFIER
 
