@@ -93,6 +93,7 @@ async function test() {
         assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
         assert.equal(await page.locator('html').evaluate(node => node.classList.contains('dark')), colorScheme === 'dark');
         assert.equal(await page.locator('#news article.story').count(), 8);
+        assert.equal(await page.locator('.private-highlights h2').textContent(), 'مختارات');
         assert.equal(await page.locator('#news [data-story-id="legacy-english"]').count(), 0);
         const manifest = await (await page.request.get(origin + '/manifest.webmanifest')).json();
         assert.equal(manifest.name, 'زامن');

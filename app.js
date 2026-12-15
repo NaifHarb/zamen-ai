@@ -630,7 +630,7 @@ function renderFeed(announceCount = true) {
   front.append(hero);
   if(highlights.length){
     const aside=element('section','','private-highlights');
-    aside.append(element('h2','أبرز اليوم'));
+    aside.append(element('h2','مختارات'));
     aside.append(...highlights.map(story=>card(story,'tile',3)));
     front.append(aside);
   }
