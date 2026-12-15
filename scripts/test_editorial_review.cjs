@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {chromium, webkit, devices} = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const summary = 'ناقش البرلمان مشروع القانون خلال جلسته وراجع الأعضاء أثر التغييرات المقترحة. '.repeat(11);
@@ -61,7 +61,7 @@ function createServer(preview = false) {
     }
     response.setHeader('Content-Type', mime[path.extname(file)]);
     let body = fs.readFileSync(path.join(root, file));
-    if (file === 'sw.js' && state.version === 1) body = body.toString().replace('zamen-v20', 'zamen-v19');
+    if (file === 'sw.js' && state.version === 1) body = body.toString().replace('zamen-v21', 'zamen-v19');
     response.end(body);
   });
   return {server, state};
@@ -71,12 +71,19 @@ async function test() {
   const {server, state} = createServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = 'http://127.0.0.1:' + server.address().port;
-  const browser = await chromium.launch({executablePath: process.env.ZAMEN_CHROMIUM_PATH || '/usr/bin/chromium'});
+  const useWebKit = process.env.ZAMEN_BROWSER === 'webkit';
+  const browser = useWebKit ? await webkit.launch() :
+    await chromium.launch({executablePath: process.env.ZAMEN_CHROMIUM_PATH || '/usr/bin/chromium'});
   try {
     const axe = require.resolve('axe-core/axe.min.js');
     for (const [width, height] of [[320,700], [390,844], [820,1180], [1180,820], [1440,900]]) {
       for (const colorScheme of ['light', 'dark']) {
-        const context = await browser.newContext({viewport: {width, height}, colorScheme, serviceWorkers: 'block'});
+        const profile = {
+          320: 'iPhone SE', 390: 'iPhone 13', 820: 'iPad Air', 1180: 'iPad Air landscape', 1440: 'Desktop Safari'
+        }[width];
+        const context = await browser.newContext({
+          ...(useWebKit ? devices[profile] : {}), viewport: {width, height}, colorScheme, serviceWorkers: 'block'
+        });
         await context.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
         const page = await context.newPage();
         const errors = [];
@@ -151,7 +158,7 @@ async function test() {
     state.version = 2;
     await page.goto(origin);
     await page.getByRole('heading', {name: 'البرلمان ينشر تحديثاً جديداً'}).first().waitFor();
-    await page.waitForFunction(async () => await caches.has('zamen-v20') && !(await caches.has('zamen-v19')));
+    await page.waitForFunction(async () => await caches.has('zamen-v21') && !(await caches.has('zamen-v19')));
     state.failed = true;
     await page.reload();
     await page.getByRole('heading', {name: 'البرلمان ينشر تحديثاً جديداً'}).first().waitFor();

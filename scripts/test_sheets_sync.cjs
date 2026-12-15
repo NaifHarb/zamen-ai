@@ -42,7 +42,7 @@ function runtime(steps, rows=fixtureRows, options={}) {
       return response(status,body);
     }},
     LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>released++})},
-    Date:class extends Date {static now(){return Date.parse('2026-12-12T02:00:00Z');}},
+    Date,
     PropertiesService:{getScriptProperties:()=>({
       getProperty:key=>props.get(key),setProperty:(key,value)=>props.set(key,value)
     })},
@@ -51,12 +51,24 @@ function runtime(steps, rows=fixtureRows, options={}) {
       calls.push(text);
       return options.translate?.(text) || '';
     }},
-    SpreadsheetApp:{openById:()=>({getSheetByName:()=>({getDataRange:()=>({getValues:()=>structuredClone(rows)})})})},
+    SpreadsheetApp:{openById:()=>({getSpreadsheetTimeZone:()=>options.timeZone || 'UTC',getSheetByName:()=>({getDataRange:()=>({getValues:()=>structuredClone(rows)})})})},
     Utilities:{DigestAlgorithm:{SHA_256:'sha256'},Charset:{UTF_8:'utf8'},
+      formatDate:(date,timeZone)=>{
+        const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+          timeZone, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit',
+          minute:'2-digit', second:'2-digit', fractionalSecondDigits:3, hourCycle:'h23'
+        }).formatToParts(date).map(({type,value})=>[type,value]));
+        return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}.${parts.fractionalSecond}`;
+      },
       computeDigest:(algo,data)=>[...crypto.createHash(algo).update(data).digest()],
       base64Encode:data=>Buffer.from(data,'utf8').toString('base64')},
     console:{log:msg=>logs.push(JSON.parse(msg))}
   });
+  class TestDate extends Date {
+    static now() { return Date.parse(options.now || '2026-12-12T02:00:00Z'); }
+    static [Symbol.hasInstance](value) { return value instanceof Date; }
+  }
+  sandbox.Date = TestDate;
   vm.runInContext(source,sandbox);
   return {sync:sandbox.syncZamen, preview:sandbox.previewZamenSync, writes, logs, calls, props,
     done:()=>{assert.equal(steps.length,0);assert.equal(released,1);}};
@@ -78,12 +90,12 @@ test('production entry point reads a >1 MiB feed with matching SHA and preserves
   rt.done();
 });
 
-test('preview reports additions and evictions without PUT',()=>{
+test('preview reports additions without evicting existing articles or writing',()=>{
   const rt=runtime(readSteps(Array.from({length:500},(_,i)=>article('id-'+i))));
   const report=rt.preview();
   assert.equal(report.added,1);
-  assert.equal(report.evicted,1);
-  assert.equal(report.retained,500);
+  assert.equal(report.evicted,0);
+  assert.equal(report.retained,501);
   assert.equal(rt.writes.length,0);
   rt.done();
 });
@@ -158,6 +170,55 @@ test('mislabelled sports/economy are excluded and supported categories replace P
   assert.equal(rt.sync().rejected.outside_sections,2);
   const items=JSON.parse(Buffer.from(rt.writes[0].content,'base64')).items;
   assert.deepEqual(items.map(x=>x.category),['الأمن السيبراني','السياسة']);
+  rt.done();
+});
+
+test('FTC routing keeps digital subscriptions and public enforcement in distinct sections',()=>{
+  const row = (title,label,url) => [title,label,'FTC','2026-12-10','خلاصة الخبر من الناشر',url];
+  const base = 'https://www.ftc.gov/';
+  const rows = [fixtureRows[0],
+    row('لجنة التجارة الفيدرالية تتخذ إجراءً ضد تطبيق Rocket Money لصعوبة إلغاء الاشتراكات','Digital subscriptions',base+'subscriptions'),
+    row('أمر من لجنة التجارة الفيدرالية يحفظ المنافسة في أسواق أطباء شبكية العين','',base+'competition'),
+    row('لجنة التجارة الفيدرالية ترفع دعوى لمنع استحواذ شركة على منافستها','السياسة',base+'merger'),
+    row('نتائج بطولة كرة القدم','Politics',base+'sport'),
+    row('قرد صغير يعيش في حديقة حيوان','Politics',base+'zoo'),
+    row('تطبيق جديد للقراءة','التَّقْنِيَّة / تطبيقات',base+'app'),
+    row('تقرير جديد عن حماية الحسابات','Cyber-security',base+'security'),
+    row('لجنة التجارة الفيدرالية تحقق في تسريب بيانات المستخدمين','Politics',base+'privacy'),
+    row('لجنة التجارة الفيدرالية ترفع دعوى','Politics','https://www.ftc.gov.example/merger')
+  ];
+  const props = runtime([]).props;
+  props.set('ZAMEN_APPROVED_SOURCES','{"ftc.gov":"summary"}');
+  const wrongHost = runtime(readSteps([]),rows,{props});
+  assert.equal(wrongHost.preview().rejected.source,9);
+  wrongHost.done();
+
+  props.set('ZAMEN_APPROVED_SOURCES','{"www.ftc.gov":"link"}');
+  const rt = runtime([...readSteps([]),[endpoint,'json',200,{},'put']],rows,{props});
+  const report = rt.sync();
+  assert.equal(report.added,6);
+  assert.deepEqual(JSON.parse(JSON.stringify(report.topRejectedHosts)),[['www.ftc.gov.example',1]]);
+  assert.equal(report.rejected.outside_sections,2);
+  const {items} = JSON.parse(Buffer.from(rt.writes[0].content,'base64'));
+  assert.deepEqual(items.map(item=>item.category),[
+    'الاشتراكات الرقمية','السياسة','السياسة','التقنية','الأمن السيبراني','الأمن السيبراني'
+  ]);
+  rt.done();
+});
+
+test('sheet-local calendar cells preserve their day and timestamps retain their freshness',()=>{
+  const row = (date,suffix) => [...fixtureRows[1].slice(0,3),date,'خلاصة الخبر','https://example.com/'+suffix];
+  const rows = [fixtureRows[0],
+    row(new Date('2026-12-12T08:00:00Z'),'day'),
+    row(new Date('2026-12-12T17:30:00Z'),'timestamp'),
+    row(new Date('2026-12-13T01:00:00Z'),'future'),
+    row(new Date('2026-12-05T16:00:00Z'),'expired')
+  ];
+  const rt = runtime([...readSteps([]),[endpoint,'json',200,{},'put']],rows,
+    {timeZone:'America/Los_Angeles',now:'2026-12-12T18:00:00Z'});
+  assert.equal(rt.sync().rejected.date,2);
+  const {items} = JSON.parse(Buffer.from(rt.writes[0].content,'base64'));
+  assert.deepEqual(items.map(item=>item.published_at),['2026-12-12T17:30:00.000Z','2026-12-12']);
   rt.done();
 });
 
