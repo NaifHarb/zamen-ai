@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T10:38:19.591017+00:00",
+  "updated_at": "2026-12-15T08:00:40.026692+00:00",
   "items": [
     {
       "id": "84f7fab9891e6993407389b6",
@@ -2958,6 +2958,66 @@
       "original_title": "Canada's former Prime Minister Paul Martin dies aged 88",
       "excerpt": "Prime Minister Mark Carney said Martin \"was devoted to his country and leaves an extraordinary legacy of public service\".",
       "published_at": "Mon, 14 Dec 2026 01:08:02 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة"
+    },
+    {
+      "id": "90ea9f3e10f7e9abc9d5ba18",
+      "source": "BBC Arabic",
+      "article_url": "https://www.bbc.com/arabic/articles/c6vg2yl09wlzo?at_medium=RSS&at_campaign=rss",
+      "original_title": "التحالف يعترض صاروخاً باتجاه الرياض، واتهامات بين الحوثيين والحكومة اليمنية باستهداف المستشفيات",
+      "excerpt": "التحالف يعلن إحباط محاولة هجوم بمسيّرة في الرياض والحوثيون يجدّدون دعوتهم إلى إخلاء ميناء جدة.",
+      "published_at": "Tue, 15 Dec 2026 02:59:22 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة"
+    },
+    {
+      "id": "cc37d58f450d83fad93e58c0",
+      "source": "BBC Arabic",
+      "article_url": "https://www.bbc.com/arabic/articles/cm62pkkn6ywyo?at_medium=RSS&at_campaign=rss",
+      "original_title": "قمة العشرين: بوتين يدافع عن حرب أوكرانيا وترامب يتمسك بالرسوم الجمركية",
+      "excerpt": "قمة مجموعة العشرين تنطلق في ميامي بمشاركة افتراضية لبوتين الذي دافع عن حرب أوكرانيا وسط مطالبات غربية بإنهائها، بينما شهدت القمة تبايناً بين الرئيسين الأمريكي والصيني بشأن الرسوم الجمركية",
+      "published_at": "Tue, 15 Dec 2026 05:08:58 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "قمة العشرين: بوتين يدافع عن حرب أوكرانيا وترامب يتمسك بالرسوم الجمركية",
+      "summary_ar": "انطلاق قمة مجموعة العشرين في ميامي بمشاركة افتراضية لبوتين الذي دافع عن حرب أوكرانيا وسط مطالبات غربية بإنهاء الصراع، وظهور تباين بين الرئيسين الأمريكي والصيني بشأن الرسوم الجمركية.",
+      "detailed_ar": "انطلقت قمة مجموعة العشرين في ميامي بمشاركة افتراضية للرئيس الروسي فلاديمير بوتين الذي دافع عن الحرب في أوكرانيا، في وقت تواجه فيه مطالبات غربية بإنهاء النزاع. وقد شهدت القمة أيضاً تبايناً في المواقف بين الرئيسين الأمريكي والشنوي بشأن قضية الرسوم الجمركية.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "cdcf7dc16a8894044c524359",
+      "source": "BBC Arabic",
+      "article_url": "https://www.bbc.com/arabic/articles/cw33gklkyz1eo?at_medium=RSS&at_campaign=rss",
+      "original_title": "انفجار مرفأ بيروت: ماذا يعني استدعاء رئيس الوزراء الأسبق حسان دياب ووزراء سابقين؟",
+      "excerpt": "بعد أكثر من ست سنوات على انفجار مرفأ بيروت، استدعى المحقق العدلي طارق البيطار 30 شخصاً بينهم رئيس الحكومة الأسبق حسان دياب، للبتّ في توقيفهم أو تركهم أحراراً. ماذا تعني هذه الخطوة، وما الذي يفصل القضية عن المحاكمة؟",
+      "published_at": "Mon, 14 Dec 2026 15:03:03 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة"
+    },
+    {
+      "id": "d177aaf9f4383fdaddf0a27d",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&at_campaign=rss",
+      "original_title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20",
+      "excerpt": "Tuesday is the final day of talks in Miami before the G20 presidency is handed to the UK for next year's event.",
+      "published_at": "Tue, 15 Dec 2026 04:15:13 GMT",
+      "rss_category": "السياسة",
+      "category": "السياسة",
+      "title_ar": "ترامب يقول \"الأمر يتطلب طرفين للتفاوض\" لإنهاء حرب أوكرانيا بعد كلمة بوتين في قمة العشرين",
+      "summary_ar": "الثلاثاء هو اليوم الأخير للمحادثات في ميامي قُبيل تسليم رئاسة مجموعة العشرين إلى بريطانيا لقمة العام المقبل.",
+      "detailed_ar": "يُعد يوم الثلاثاء اليوم الأخير للمحادثات الجارية في ميامي، وذلك قبل تسليم رئاسة مجموعة العشرين رسمياً إلى المملكة المتحدة لاستضافة حدث العام المقبل، ويأتي ذلك عقب كلمة الرئيس الروسي بوتين أمام القمة وتصريحات ترامب بأن \"الأمر يتطلب طرفين للتفاوض\" لإنهاء حرب أوكرانيا.",
+      "content_basis": "rss_excerpt",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "ddaad4235b126fa48290e1a5",
+      "source": "BBC World",
+      "article_url": "https://www.bbc.co.uk/news/videos/c9143dddyrlno?at_medium=RSS&at_campaign=rss",
+      "original_title": "Diplomacy and Trump branding collide at G20 summit",
+      "excerpt": "The annual G20 Summit is taking place at the US president’s South Florida golf resort, Trump National Doral Miami.",
+      "published_at": "Mon, 14 Dec 2026 21:38:18 GMT",
       "rss_category": "السياسة",
       "category": "السياسة"
     }
