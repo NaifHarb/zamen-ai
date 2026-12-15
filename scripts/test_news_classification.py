@@ -1,8 +1,10 @@
 import io
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 
-from news import collect
+from news import collect, main
 from news_classification import POLITICS, classify_article, classify_record
 
 
@@ -47,6 +49,21 @@ class NewsClassificationTests(unittest.TestCase):
         with patch("news.FEEDS", feeds), patch("news.urllib.request.urlopen", side_effect=lambda *a, **k: io.BytesIO(xml)):
             self.assertEqual([r["rss_category"] for r in collect(True)], [POLITICS])
             self.assertEqual([r["rss_category"] for r in collect()], [POLITICS, "التقنية"])
+
+
+    def test_rights_pending_feeds_and_backlog_do_not_create_updates(self):
+        old = '{"items":[{"id":"bbc","article_url":"https://www.bbc.com/story","original_title":"Parliament debates sanctions"}]}'
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "news.json"
+            path.write_text(old)
+            feeds = [(POLITICS, "BBC Arabic", "https://feeds.bbci.co.uk/arabic/rss.xml"),
+                     (POLITICS, "UN", "https://news.un.org/feed")]
+            with patch("news.FEEDS", feeds), patch("news.OUT", path), \
+                 patch("news.urllib.request.urlopen") as request, patch("news.Router") as router:
+                main()
+            request.assert_not_called()
+            router.assert_not_called()
+            self.assertEqual(path.read_text(), old)
 
 
 if __name__ == "__main__":

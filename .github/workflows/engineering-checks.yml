@@ -1,0 +1,24 @@
+name: Engineering checks
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  reliability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js
+      - run: node --check sw.js
+      - run: node --test tests/reliability.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s scripts -p 'test_news*.py'
+      - run: python scripts/sync_sheets_classifier.py --check
+      - run: node --test scripts/test_sheets_sync.cjs

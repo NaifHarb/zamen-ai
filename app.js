@@ -7,10 +7,11 @@ const articleId = params.get('article');
 const categories = [
   ['الرئيسية', 'home'], ['السياسة', 'globe'], ['الذكاء الاصطناعي', 'spark'],
   ['التقنية', 'cpu'], ['أبل', 'device'], ['الأمن السيبراني', 'shield'],
-  ['تحديثات ChatGPT', 'chat'], ['الاشتراكات الرقمية', 'layers'], ['المحفوظات', 'bookmark']
+  ['تحديثات ChatGPT', 'chat'], ['الاشتراكات الرقمية', 'layers'],
+  ['الاقتصاد', 'layers'], ['الأخبار السعودية', 'globe'], ['المحفوظات', 'bookmark']
 ];
 const home = categories[0][0];
-const todayLabel = 'اليوم';
+const homeLabel = 'الأخبار';
 const saved = categories.at(-1)[0];
 const icons = {
   home: '<path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/>',
@@ -85,20 +86,44 @@ function wordCount(value) {
 }
 function rssUrgent(story) {
   const title = String(story.original_title || '');
-  const age = Date.now() - Date.parse(story.published_at);
+  const age = Date.now() - publicationTime(story.published_at);
   return story.rss_category === 'السياسة' && /^(?:breaking(?: news)?\b|عاجل(?:\s|:|：|\|))/iu.test(title.trim()) &&
-    age >= 0 && age <= 6 * 3600000 && wordCount(story.excerpt) >= 35 && wordCount(story.summary_ar) >= 35;
+    !isDateOnly(story.published_at) && age >= 0 && age <= 6 * 3600000 && wordCount(story.excerpt) >= 35 && wordCount(story.summary_ar) >= 35;
 }
+function mostlyArabic(value) {
+  const text = String(value || '');
+  const arabic = (text.match(/(?=\p{L})\p{Script=Arabic}/gu) || []).length;
+  return arabic >= 3 && arabic >= (text.match(/\p{Script=Latin}/gu) || []).length;
+}
+
 function isDiscoverable(story) {
-  if (!Object.hasOwn(story, 'rss_category')) return wordCount(story.summary_ar || story.detailed_ar) >= 80;
+  if (!mostlyArabic(story.title_ar) || !mostlyArabic(story.summary_ar || story.detailed_ar)) return false;
+  if (!Object.hasOwn(story, 'rss_category')) {
+    if (['approved_summary', 'source_link'].includes(story.content_basis)) {
+      const published = publicationTime(story.published_at);
+      return Number.isFinite(published) && published <= Date.now() + 5 * 60000 &&
+        Date.now() - published <= 7 * 86400000 && safe(story.article_url) &&
+        categories.slice(1, -1).some(([name]) => name === story.category);
+    }
+    return wordCount(story.summary_ar || story.detailed_ar) >= 80;
+  }
   if (story.rss_category !== 'السياسة') return false;
   return rssUrgent(story) || (wordCount(story.excerpt) >= 120 &&
     wordCount(story.detailed_ar || story.summary_ar) >= 150);
 }
 
+const sectionAliases = new Map([
+  ...['الاقتصاد', 'اقتصاد', 'اقتصاد واعمال', 'economy', 'economic news', 'business', 'markets', 'finance']
+    .map(name => [name, 'الاقتصاد']),
+  ...['الاخبار السعودية', 'السعودية', 'اخبار السعودية', 'اخبار سعودية', 'saudi arabia', 'saudi news', 'saudi arabian news']
+    .map(name => [name, 'الأخبار السعودية'])
+]);
+
 function group(story) {
   if (Object.hasOwn(story, 'rss_category')) return story.rss_category || 'من الأرشيف';
   const name = story.category || 'أخرى';
+  const label = normalize(name.split(/[/|]/, 1)[0]).trim().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ');
+  if (sectionAliases.has(label)) return sectionAliases.get(label);
   if (/سياس/.test(name)) return 'السياسة';
   if (/اشتراك|عروض/.test(name)) return 'الاشتراكات الرقمية';
   if (/ChatGPT/i.test(name)) return 'تحديثات ChatGPT';
@@ -122,11 +147,19 @@ const shortDate = new Intl.DateTimeFormat('ar-SA', {...dateOptions, day: 'numeri
 const longDate = new Intl.DateTimeFormat('ar-SA', {...dateOptions, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
 const clock = new Intl.DateTimeFormat('ar-SA', {...dateOptions, hour: 'numeric', minute: '2-digit'});
 
+function isDateOnly(value) {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+function publicationTime(value) {
+  return Date.parse(isDateOnly(value) ? value + 'T00:00:00+03:00' : value);
+}
+
 function time(value, format = shortDate) {
-  const date = new Date(value || NaN);
+  const date = new Date(typeof value === 'number' ? value : publicationTime(value));
   if (!Number.isFinite(+date)) return null;
   const node = element('time', format.format(date));
-  node.dateTime = date.toISOString();
+  node.dateTime = isDateOnly(value) ? value : date.toISOString();
   return node;
 }
 
@@ -237,7 +270,7 @@ syncTheme();
 root.style.setProperty('--reading-size', readingSize / 16 + 'rem');
 
 function navLink(name, glyph, className) {
-  const a = link(name === home ? todayLabel : name, route({section: name}), className, glyph);
+  const a = link(name === home ? homeLabel : name, route({section: name}), className, glyph);
   if (category === name) a.setAttribute('aria-current', articleId ? 'location' : 'page');
   return a;
 }
@@ -307,14 +340,25 @@ $('search').onkeydown = event => {
 
 const title = story => story.title_ar || story.original_title || 'خبر';
 const articleURL = story => route({article: String(story.id), section: category, q: query});
-const normalize = value => value.toLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0640]/g, '').replace(/[أإآ]/g, 'ا');
+function normalize(value) {
+  return value.toLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا');
+}
 
 function filtered() {
   const needle = normalize(query);
-  return items.filter(story => {
+  const matching = items.filter(story => {
     const inSection = category === saved ? fav.has(String(story.id)) :
       isDiscoverable(story) && (category === home || group(story) === category);
     return inSection && (!needle || normalize([story.title_ar, story.original_title, story.summary_ar, story.excerpt, story.source].join(' ')).includes(needle));
+  });
+  // Saved records keep their original IDs, including previously saved URL variants.
+  if (category === saved) return matching;
+  const seen = new Set();
+  return matching.filter(story => {
+    const key = sameStoryKey(story);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
   });
 }
 
@@ -516,7 +560,7 @@ function card(story, variant, level = 2) {
 const prominentTopic = /انتخاب|مفاوضات|مباحثات|وقف.{0,16}النار|عقوبات|ميزاني|اتفاق|حرب|دفاع|tariffs|election|sanctions|ceasefire|summit|budget|treaty/i;
 const topicWeights = new Map([['السياسة', 3], ['الذكاء الاصطناعي', 2], ['الأمن السيبراني', 2], ['تحديثات ChatGPT', 1]]);
 function leadStory(list) {
-  const date = story => Date.parse(story.published_at) || 0;
+  const date = story => publicationTime(story.published_at) || 0;
   const newest = date(list[0]);
   const windowMs = 48 * 60 * 60 * 1000;
   let lead = list[0];
@@ -538,14 +582,17 @@ function leadStory(list) {
 
 function sameStoryKey(story) {
   const url = safe(story.article_url);
-  if (!url) return normalize(title(story)).trim();
+  if (!url) return 'id:' + story.id;
   const canonical = new URL(url);
-  canonical.hash = '';
-  for (const key of [...canonical.searchParams.keys()]) {
-    if (/^(utm_|fbclid$|gclid$)/i.test(key)) canonical.searchParams.delete(key);
+  const query = canonical.search.slice(1).split('&');
+  const keys = query.map(part => new URLSearchParams(part).keys().next().value || '');
+  if (keys.some(key => /^(?:signature|sig|token|expires|x-amz-.*|x-goog-.*)$/i.test(key))) {
+    return story.article_url;
   }
-  canonical.searchParams.sort();
-  return canonical.hostname.replace(/^www\./, '') + canonical.pathname.replace(/\/$/, '') + canonical.search;
+  const retained = query.filter((_, index) => !/^(?:utm_.*|fbclid|gclid)$/i.test(keys[index]));
+  canonical.search = retained.join('&');
+  canonical.hash = '';
+  return canonical.href;
 }
 
 function empty(message, retry = false) {
@@ -562,7 +609,7 @@ function empty(message, retry = false) {
 function renderFeed(announceCount = true) {
   const list = filtered();
   const count = number.format(list.length) + ' خبر';
-  $('heading').textContent = query ? 'نتائج البحث' : category === home ? todayLabel : category;
+  $('heading').textContent = query ? 'نتائج البحث' : category === home ? homeLabel : category;
   $('heading').tabIndex = -1;
   $('count').textContent = count;
   $('feed').setAttribute('aria-busy', 'false');
@@ -581,33 +628,21 @@ function renderFeed(announceCount = true) {
     target.append(grid);
     return;
   }
-  const unique = [];
-  const seen = new Set();
-  const headlines = new Set();
-  for (const story of list) {
-    const key = sameStoryKey(story);
-    const headline = normalize(title(story)).replace(/[^\p{L}\p{N}]+/gu, '');
-    if (seen.has(key) || headlines.has(headline)) continue;
-    seen.add(key);
-    headlines.add(headline);
-    unique.push(story);
-  }
   const modes = [['grid','شبكة'],['list','قائمة'],['expanded','موسّع']];
   let mode = read('zamen-feed-view','grid');
   if (!modes.some(([key]) => key === mode)) mode = 'grid';
   const controls = element('div','','feed-view-controls');
   controls.setAttribute('role','group');
   controls.setAttribute('aria-label','طريقة عرض الأخبار');
-  const lead = leadStory(unique);
+  const lead = leadStory(list);
   const hero = card(lead,'featured');
-  hero.querySelector('.tag')?.append(element('span',' · اختيار آلي','selection-note'));
-  const remaining = unique.filter(story=>story!==lead);
+  const remaining = list.filter(story=>story!==lead);
   const highlights = remaining.length >= 6 ? remaining.slice(0,3) : [];
   const front = element('div','','private-front');
   front.append(hero);
   if(highlights.length){
     const aside=element('section','','private-highlights');
-    aside.append(element('h2','أبرز اليوم'));
+    aside.append(element('h2','مختارات'));
     aside.append(...highlights.map(story=>card(story,'tile',3)));
     front.append(aside);
   }
@@ -633,7 +668,6 @@ function renderFeed(announceCount = true) {
   }
   target.append(front,sections);
   if(grid.childElementCount) target.append(element('h2','أحدث الأخبار','unified-heading'),controls,grid);
-  $('count').textContent = number.format(unique.length) + ' خبر';
 }
 
 function readingModes(story) {
@@ -651,7 +685,7 @@ function readingModes(story) {
     const label = /gemini/i.test(story.model || '') ? 'تغطية Gemini الموسّعة' : 'التغطية الموسّعة';
     modes.push({id: 'coverage', label, text: story.detailed_ar, note: basis + '. النص المنشور متاح لدى المصدر.'});
   }
-  if (story.summary_ar) modes.push({id: 'summary', label: rssUrgent(story) ? 'تحديث عاجل مختصر' : 'ملخص الخبر', text: story.summary_ar, note: 'ملخص للمادة المنشورة لدى المصدر.'});
+  if (story.summary_ar && story.content_basis !== 'source_link') modes.push({id: 'summary', label: rssUrgent(story) ? 'تحديث عاجل مختصر' : 'ملخص الخبر', text: story.summary_ar, note: 'ملخص للمادة المنشورة لدى المصدر.'});
   if (story.excerpt) modes.push({id: 'rss', label: 'مقتطف RSS', text: story.excerpt, note: 'مقتطف من موجز الناشر.'});
   return modes;
 }
@@ -735,7 +769,7 @@ if (articleId) {
     pending = JSON.parse(sessionStorage.getItem(restoreKey));
     sessionStorage.removeItem(restoreKey);
   } catch {}
-  if (pending?.from.split('#')[0] === document.referrer && pending.to === location.href) {
+  if (pending?.from?.split('#')[0] === document.referrer && pending.to === location.href) {
     readerOrigin = pending.origin;
     history.replaceState({...history.state, zamenReaderOrigin: readerOrigin}, '');
   }
@@ -965,21 +999,49 @@ async function load(path, validate) {
   if (!response?.ok) throw new Error(path);
   const data = await response.json();
   if (!validate(data)) throw new Error(path);
+  if (response.headers.has('X-Zamen-Offline')) cachedDatasets.add(path);
   return data;
 }
 
-function showUpdated(datasets) {
-  const latest = Math.max(...datasets.map(data => Date.parse(data?.updated_at) || 0));
-  if (latest <= 0) return;
-  const target = $('updated');
-  target.dateTime = new Date(latest).toISOString();
-  target.textContent = 'آخر تحديث ' + shortDate.format(latest) + '، ' + clock.format(latest);
-  target.hidden = false;
+const cachedDatasets = new Set();
+const NEWS_STALE_MS = 2 * 60 * 60 * 1000;
+
+function showFreshness(datasets) {
+  const now = Date.now();
+  const latestStory = items.find(story => {
+    const date = publicationTime(story.published_at);
+    return Number.isFinite(date) && date <= now + 5 * 60000 && isDiscoverable(story);
+  });
+  const newest = publicationTime(latestStory?.published_at);
+  const updated = Math.max(...datasets.map(data => Date.parse(data?.updated_at) || 0));
+  for (const [id, label, date, dayOnly] of [
+    ['newest', 'أحدث خبر', newest, isDateOnly(latestStory?.published_at)],
+    ['updated', 'تحديث البيانات', updated, false]
+  ]) {
+    if (!Number.isFinite(date) || date <= 0) continue;
+    const time = $(id);
+    time.dateTime = dayOnly ? latestStory.published_at : new Date(date).toISOString();
+    time.textContent = label + ' ' + shortDate.format(date) + (dayOnly ? '' : '، ' + clock.format(date));
+    time.hidden = false;
+  }
+  const messages = [];
+  if (cachedDatasets.has('data/news.json') || cachedDatasets.has('data/sheets-news.json')) {
+    messages.push('تعذّر تحديث بعض الأخبار. تُعرض النسخة المحفوظة.');
+  }
+  if (!Number.isFinite(newest)) messages.push('حداثة الأخبار غير معروفة.');
+  else if (isDateOnly(latestStory.published_at) && now - newest <= 86400000 + NEWS_STALE_MS) {
+    messages.push('وقت نشر أحدث خبر غير متاح.');
+  } else if (now - newest > NEWS_STALE_MS) messages.push('أحدث خبر مضى عليه أكثر من ساعتين.');
+  const notice = $('freshness');
+  notice.textContent = messages.join(' ');
+  notice.hidden = !messages.length;
 }
 
 async function initialize() {
   announce('جارٍ تحميل الأخبار');
-  const isFeed = data => Array.isArray(data?.items);
+  const isFeed = data => Array.isArray(data?.items) && data.items.every(story =>
+    story && typeof story === 'object' && !Array.isArray(story) &&
+    (typeof story.id === 'string' || typeof story.id === 'number'));
   const isMap = data => data && typeof data === 'object' && !Array.isArray(data);
   void load('data/images.json', isMap).then(data => {
     images = data;
@@ -1012,10 +1074,10 @@ async function initialize() {
   items = [...new Map([...publicRSS, ...(sheets.value?.items || [])]
     .filter(story => story?.id !== undefined && story.id !== null)
     .map(story => [String(story.id), story])).values()]
-    .sort((a, b) => (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
+    .sort((a, b) => (publicationTime(b.published_at) || 0) - (publicationTime(a.published_at) || 0));
   loaded = true;
   editionStamp = [rss.value?.updated_at, sheets.value?.updated_at, items.length].join('|');
-  showUpdated([rss.value, sheets.value]);
+  showFreshness([rss.value, sheets.value]);
   renderNav();
   if (articleId) {
     announce('');
