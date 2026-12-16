@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-15T21:45:17.309Z",
+  "updated_at": "2026-12-16T22:00:17.807Z",
   "items": [
+    {
+      "id": "70397dbb36c5089c5d86ab72",
+      "category": "الذكاء الاصطناعي",
+      "source": "U.S. FTC (17 U.S.C. 105)",
+      "article_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+      "title_ar": "غرامة قياسية بقيمة مليار دولار على «غوغل» لتسوية اتهامات بانتهاك خصوصية الأطفال عبر تشغيل «جيميناي» افتراضياً",
+      "summary_ar": "أعلنت لجنة التجارة الفيدرالية الأمريكية (FTC) إلزام شركة «غوغل» بدفع غرامة قياسية قدرها مليار دولار لتسوية اتهامات بانتهاك قانون حماية خصوصية الأطفال على الإنترنت (COPPA)، بعد تشغيل روبوت المحادثة «جيميناي» وميزات البحث المعتمدة عليه افتراضياً للأطفال دون إخطار واضح أو الحصول على موافقة مسبقة من الوالدين. (مصدر ملك عام أمريكي 17 U.S.C. 105)",
+      "published_at": "2026-12-16",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
     {
       "id": "66227075c50ffc9f519c49db",
       "category": "التقنية",
