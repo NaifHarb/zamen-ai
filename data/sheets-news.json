@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T22:00:17.807Z",
+  "updated_at": "2026-12-17T09:15:19.401Z",
   "items": [
     {
       "id": "70397dbb36c5089c5d86ab72",
@@ -8,6 +8,17 @@
       "article_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
       "title_ar": "غرامة قياسية بقيمة مليار دولار على «غوغل» لتسوية اتهامات بانتهاك خصوصية الأطفال عبر تشغيل «جيميناي» افتراضياً",
       "summary_ar": "أعلنت لجنة التجارة الفيدرالية الأمريكية (FTC) إلزام شركة «غوغل» بدفع غرامة قياسية قدرها مليار دولار لتسوية اتهامات بانتهاك قانون حماية خصوصية الأطفال على الإنترنت (COPPA)، بعد تشغيل روبوت المحادثة «جيميناي» وميزات البحث المعتمدة عليه افتراضياً للأطفال دون إخطار واضح أو الحصول على موافقة مسبقة من الوالدين. (مصدر ملك عام أمريكي 17 U.S.C. 105)",
+      "published_at": "2026-12-16",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "23ba608eefc4a3879f5d845d",
+      "category": "السياسة",
+      "source": "U.S. FTC (17 U.S.C. 105)",
+      "article_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/statements-closing-ftcs-investigation-syscos-proposed-acquisition-restaurant-depot",
+      "title_ar": "لجنة التجارة الفيدرالية الأمريكية تغلق تحقيقها بشأن استحواذ «Sysco» المقترح على «Restaurant Depot»",
+      "summary_ar": "أغلقت لجنة التجارة الفيدرالية الأمريكية (FTC) بتصويت متعادل (1–1) تحقيقها في صفقة الاستحواذ المقترحة من شركة «Sysco» على شركة «Jetro Restaurant Depot»، والتي كانت ستجمع بين أكبر موزّع لإمدادات الأغذية والمطاعم وأكبر تاجر جملة غذائي في الولايات المتحدة، مع إصدار رئيس اللجنة والمفوض بيانين منفصلين. (مصدر ملك عام أمريكي 17 U.S.C. 105)",
       "published_at": "2026-12-16",
       "model": "gemini-task-mode",
       "content_basis": "approved_summary"
