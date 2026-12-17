@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-17T09:15:19.401Z",
+  "updated_at": "2026-12-17T21:30:17.878Z",
   "items": [
+    {
+      "id": "85f197eed85db05d9e986399",
+      "category": "التقنية",
+      "source": "FTC (Public Domain — 17 U.S.C. 105)",
+      "article_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-doj-issue-antitrust-policy-statement-reverse-acquihires",
+      "title_ar": "هيئتا مكافحة الاحتكار الأمريكيتان تخضعان صفقات «الاستحواذ العكسي على المواهب» لرقابة الاندماج",
+      "summary_ar": "أصدرت لجنة التجارة الفيدرالية الأمريكية (FTC) ووزارة العدل بيان سياسة مشتركاً يوضح أن صفقات «الاستحواذ العكسي على المواهب» في قطاع التقنية — والتي تشمل ترخيص تقنية الشركة المستهدفة وتوظيف كوادرها الرئيسية دون شرائها بالكامل — قد تخضع لمتطلبات الإبلاغ المسبق قبل الاندماج بموجب قانون «هارت-سكوت-رودينو» (HSR) مع مهلة 30 يوماً للمراجعة. المصدر: لجنة التجارة الفيدرالية الأمريكية (FTC — ملك عام أمريكي 17 U.S.C. 105) | https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-doj-issue-antitrust-policy-statement-reverse-acquihires",
+      "published_at": "2026-12-17",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "e4867576fdd3be061418b74b",
+      "category": "التقنية",
+      "source": "FTC (Public Domain — 17 U.S.C. 105)",
+      "article_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-announces-claims-process-companies-harmed-accessibes-deceptive-promises-about-its-automated-web",
+      "title_ar": "لجنة التجارة الفيدرالية تفتح باب التعويضات لـ 8960 شركة تضررت من وعود أداة «accessiBe» المؤتمتة",
+      "summary_ar": "أعلنت لجنة التجارة الفيدرالية الأمريكية (FTC) بدء إخطار 8,960 شركة لإتاحة التقديم على تعويضات من تسوية قيمتها مليون دولار مع شركة «accessiBe» بسبب مزاعم مضللة حول قدرة أداتها المؤتمتة «accessWidget» على جعل المواقع متوافقة مع إرشادات إتاحة الوصول. ويحق للمتضررين الذين اشتروا تراخيص بين مارس 2019 وفبراير 2023 التقديم حتى 17 مارس 2027. المصدر: لجنة التجارة الفيدرالية الأمريكية (FTC — ملك عام أمريكي 17 U.S.C. 105) | https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-announces-claims-process-companies-harmed-accessibes-deceptive-promises-about-its-automated-web",
+      "published_at": "2026-12-17",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
     {
       "id": "70397dbb36c5089c5d86ab72",
       "category": "الذكاء الاصطناعي",
