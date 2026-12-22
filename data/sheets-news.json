@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-22T04:00:17.573Z",
+  "updated_at": "2026-12-22T16:15:26.525Z",
   "items": [
+    {
+      "id": "0d65e7d824b2f9f2beab89b1",
+      "category": "السياسة",
+      "source": "Federal Trade Commission (FTC)",
+      "article_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety",
+      "title_ar": "لجنة التجارة الفيدرالية الأمريكية وولايتا بنسلفانيا ويوتا تقاضي منصة Roblox ورئيسها التنفيذي بسبب سلامة الأطفال",
+      "summary_ar": "رفعت لجنة التجارة الفيدرالية الأمريكية (FTC) بالتعاون مع بنسلفانيا ويوتا دعوى قضائية ضد منصة الألعاب Roblox ومؤسسها ورئيسها التنفيذي ديفيد باسزوكي، متهمةً إياهم بتعريض الأطفال والمراهقين لخطر الاستغلال وتضليل الأهالي بشأن فاعلية أدوات الأمان والرقابة الأبوية، إضافة إلى انتهاك قاعدة حماية خصوصية الأطفال عبر الإنترنت (COPPA). وزعمت الشكوى أن المنصة صعّبت الوصول إلى إعدادات الرقابة وحذف الحسابات وقدّمت الأرباح على حساب سلامة الأطفال. (المصدر: الملك العام الأمريكي 17 U.S.C. 105)",
+      "published_at": "2026-12-22",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "97eea15811601cbf02efd4e4",
+      "category": "التقنية",
+      "source": "Federal Trade Commission (FTC)",
+      "article_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-warns-four-companies-about-compliance-childrens-privacy-law",
+      "title_ar": "لجنة التجارة الفيدرالية تحذّر أربع شركات تقنية بشأن الامتثال لقانون خصوصية الأطفال المعدّل",
+      "summary_ar": "وجّهت لجنة التجارة الفيدرالية الأمريكية (FTC) بتاريخ 22 ديسمبر 2026 خطابات تحذير إلى أربع شركات مشغّلة لتطبيقات ومواقع قد تكون موجّهة للأطفال، بشأن احتمال مخالفة ممارسات جمع المعرّفات الدائمة (Persistent Identifiers) لقاعدة حماية خصوصية الأطفال (COPPA) بعد تحديثاتها التي دخلت حيّز التنفيذ الكامل في 22 أبريل 2026. وتلزم القاعدة المشغلين بإخطار أولياء الأمور والحصول على موافقتهم الموثقة قبل جمع بيانات الأطفال دون 13 عاماً، ومنع استخدام المعرّفات الداخلية في الإعلانات الموجّهة. (المصدر: الملك العام الأمريكي 17 U.S.C. 105)",
+      "published_at": "2026-12-22",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
     {
       "id": "1fe51de627edeaa0abe1cbae",
       "category": "السياسة",
