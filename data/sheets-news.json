@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T16:15:26.525Z",
+  "updated_at": "2026-12-23T04:00:17.672Z",
   "items": [
     {
       "id": "0d65e7d824b2f9f2beab89b1",
@@ -19,6 +19,17 @@
       "article_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-warns-four-companies-about-compliance-childrens-privacy-law",
       "title_ar": "لجنة التجارة الفيدرالية تحذّر أربع شركات تقنية بشأن الامتثال لقانون خصوصية الأطفال المعدّل",
       "summary_ar": "وجّهت لجنة التجارة الفيدرالية الأمريكية (FTC) بتاريخ 22 ديسمبر 2026 خطابات تحذير إلى أربع شركات مشغّلة لتطبيقات ومواقع قد تكون موجّهة للأطفال، بشأن احتمال مخالفة ممارسات جمع المعرّفات الدائمة (Persistent Identifiers) لقاعدة حماية خصوصية الأطفال (COPPA) بعد تحديثاتها التي دخلت حيّز التنفيذ الكامل في 22 أبريل 2026. وتلزم القاعدة المشغلين بإخطار أولياء الأمور والحصول على موافقتهم الموثقة قبل جمع بيانات الأطفال دون 13 عاماً، ومنع استخدام المعرّفات الداخلية في الإعلانات الموجّهة. (المصدر: الملك العام الأمريكي 17 U.S.C. 105)",
+      "published_at": "2026-12-22",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "11366bf4f3d5f3506222d466",
+      "category": "السياسة",
+      "source": "Federal Trade Commission (FTC)",
+      "article_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/federal-trade-commission-approves-order-preserving-competition-market-wound-care-products",
+      "title_ar": "لجنة التجارة الفيدرالية الأمريكية تشترط تنازل MiMedx عن حقوق توزيع Hydrelix لإتمام صفقة 344 مليون دولار",
+      "summary_ar": "وافقت لجنة التجارة الفيدرالية الأمريكية (FTC) بتاريخ 22 ديسمبر 2026 على أمر مقترح يلزم شركة MiMedx Group بالتنازل عن حقوق التوزيع الحصرية لمنتج العناية بالجروح الجراحية Hydrelix وإعادتها إلى شركة Summit Products Group أو موزع بديل معتمد، كشرط لإتمام استحواذها على شركة Sanara MedTech في صفقة قيمتها نحو 344 مليون دولار. يهدف القرار إلى الحفاظ على المنافسة بين المنتجين الوحيدين المعتمدين من إدارة الغذاء والدواء الأمريكية في سوق الكولاجين الجراحي المتحلل. (المصدر: الملك العام الأمريكي 17 U.S.C. 105)",
       "published_at": "2026-12-22",
       "model": "gemini-task-mode",
       "content_basis": "approved_summary"
