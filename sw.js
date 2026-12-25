@@ -1,6 +1,7 @@
-const CACHE = 'zamen-v22';
+importScripts('validation.js?v=1');
+const CACHE = 'zamen-v23';
 const SHELL = [
-  './index.html', './styles.css?v=20', './app.js?v=22', './manifest.webmanifest', './icon.svg',
+  './index.html', './styles.css?v=20', './app.js?v=23', './validation.js?v=1', './manifest.webmanifest', './icon.svg',
   './icon-180.png', './icon-192.png', './icon-512.png',
   './fonts/plex-ar-regular.woff2', './fonts/plex-ar-semibold.woff2', './fonts/naskh-ar.woff2'
 ];
@@ -17,9 +18,7 @@ async function validData(response, url) {
     const data = await response.clone().json();
     if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
     if (/\/(?:news|sheets-news)\.json$/.test(new URL(url).pathname)) {
-      return Array.isArray(data.items) && data.items.every(item =>
-        item && typeof item === 'object' && !Array.isArray(item) &&
-        (typeof item.id === 'string' || typeof item.id === 'number'));
+      return ZamenValidation.validateFeed(data).ok;
     }
     return true;
   } catch { return false; }
@@ -87,6 +86,11 @@ self.addEventListener('fetch', event => {
       try {
         const response = await fetch(request, {cache: 'no-cache'});
         if (await validData(response, url.href)) {
+          if (/\/(?:news|sheets-news)\.json$/.test(url.pathname)) {
+            const previous = await cache.match(request);
+            const prior = previous ? await previous.json().catch(() => null) : null;
+            if (!ZamenValidation.accepts(await response.clone().json(), prior)) return cachedData(cache, request, response);
+          }
           try { await cache.put(request, response.clone()); } catch {}
           return response;
         }
