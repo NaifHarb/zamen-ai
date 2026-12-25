@@ -1,6 +1,50 @@
 {
-  "updated_at": "2026-12-23T04:00:17.672Z",
+  "updated_at": "2026-12-25T22:46:23.524Z",
   "items": [
+    {
+      "id": "50c4765167cabfa71c201e48",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/pm-andy-burnhams-christmas-message-2026",
+      "title_ar": "رئيس الوزراء البريطاني آندي بورنهام يوجه رسالة عيد الميلاد 2026 ويشيد بالتقدم في ملف المشردين",
+      "summary_ar": "وجّه رئيس الوزراء البريطاني آندي بورنهام بتاريخ 24 ديسمبر 2026 رسالة عيد الميلاد من مقر جمعية Your Place الخيرية لمكافحة التشرد شرق لندن، مؤكداً أن جميع مناطق إنجلترا واثقة من الوفاء بتعهد إنهاء الحاجة إلى المبيت في الشوارع بحلول عيد الميلاد، مع التشديد على مواصلة العمل حتى حصول الجميع على مأوى دائم، وتوجيه الشكر للعاملين في المستشفيات وخدمات الطوارئ والقوات المسلحة. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-24",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "d4a1cad0a66b80b3702cfb1c",
+      "category": "التقنية",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/uk-recycles-nuclear-submarine-for-first-time",
+      "title_ar": "بريطانيا تعيد تدوير أول غواصة نووية في تاريخها بأسلوب عالمي رائد لتفكيك حجرة المفاعل",
+      "summary_ar": "أتمّت المملكة المتحدة بتاريخ 23 ديسمبر 2026 التفكيك الهيكلي للغواصة النووية Swiftsure في حوض روسيث تمهيداً لإعادة تدوير ما يصل إلى 90% من وزنها الإجمالي، في أول تجربة من نوعها عالمياً لتفكيك حجرة مفاعل غواصة نووية بالكامل. شارك أكثر من 500 مهندس واختصاصي نووي في المشروع منذ عام 2023، ومن المقرر صهر أكثر من 380 طناً من الفولاذ المستعاد لاستخدامها في الأسطول المستقبلي للبحرية الملكية بما يشمل غواصات SSN-AUKUS، دعماً لاستراتيجية إعادة تدوير 22 غواصة أخرى خارجة من الخدمة. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-23",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "87fc927d2c18435aba1c475c",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/pm-call-with-prime-minister-eisenkot-of-israel-23-december-2026",
+      "title_ar": "اتصال رئيس الوزراء البريطاني بنظيره الإسرائيلي غادي آيزنكوت بعد تشكيل الحكومة",
+      "summary_ar": "أفادت رئاسة الوزراء البريطانية بتاريخ 23 ديسمبر 2026 بإجراء رئيس الوزراء اتصالاً هاتفياً مع رئيس الوزراء الإسرائيلي غادي آيزنكوت لتهنئته بتشكيل الحكومة، حيث أكد التزام المملكة المتحدة بأمن إسرائيل وحل الدولتين، وتوافق الجانبان على التعاون لمواجهة التهديد الإيراني، مع تشديد لندن على ضرورة معالجة الوضع الإنساني في غزة والتصدي لعنف المستوطنين في الضفة الغربية وتحسين الوضع الأمني في لبنان. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-23",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "da9f1d71c398631d3ec8fdd1",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/alex-ellis-appointed-as-second-permanent-secretary-european-and-global-issues-at-the-office-for-the-prime-minister-cabinet",
+      "title_ar": "تعيين أليكس إليس وكيل وزارة ثانياً للشؤون الأوروبية والعالمية في مكتب رئيس الوزراء البريطاني",
+      "summary_ar": "أعلنت الحكومة البريطانية بتاريخ 23 ديسمبر 2026 تعيين السفير أليكس إليس (سفير المملكة المتحدة لدى إسبانيا وأندورا حالياً ونائب مستشار الأمن القومي سابقاً) في منصب الوكيل الدائم الثاني للشؤون الأوروبية والعالمية بمكتب رئيس الوزراء ومجلس الوزراء (OPMC)، خلفاً لمايكل إيلام، وذلك لدعم العلاقات مع الاتحاد الأوروبي والتحضير لرئاسة بريطانيا لمجموعة العشرين (G20). (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-23",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
     {
       "id": "0d65e7d824b2f9f2beab89b1",
       "category": "السياسة",
@@ -35,6 +79,39 @@
       "content_basis": "approved_summary"
     },
     {
+      "id": "af0a1298761b8707cfba1857",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/pm-chairs-first-cabinet-committee-on-artificial-intelligence-at-downing-street-monday-21-december",
+      "title_ar": "رئيس الوزراء البريطاني يرأس أول اجتماع للجنة الوزارية للذكاء الاصطناعي ويركز على الأمن السيبراني",
+      "summary_ar": "ترأس رئيس الوزراء البريطاني أول اجتماع للجنة الوزارية للذكاء الاصطناعي في داونينغ ستريت بتاريخ 21 ديسمبر 2026، مؤكداً أن الذكاء الاصطناعي يشكّل قوة كبرى لدعم الرعاية الصحية والنمو الاقتصادي شريطة وجود ضوابط صارمة. وطلب من الوزراء تسريع العمل لحماية الإدارات الحكومية والبنية التحتية الوطنية الحيوية من الهجمات السيبرانية، كما ناقش الاجتماع إجراءات أمن الذكاء الاصطناعي والدفاع السيبراني ضمن خطة Hope for Britain، ودور رئاسة بريطانيا لمجموعة العشرين (G20) في بناء توافق دولي حول الذكاء الاصطناعي الموثوق. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-22",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "d4aa1ce268da3fb20f502b02",
+      "category": "التقنية",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/tighter-grip-on-offenders-as-new-tech-tracks-criminal-movements-in-minutes",
+      "title_ar": "بريطانيا تطلق تقنية لتعقب تحركات المفرج عنهم بأجهزة GPS خلال 15 دقيقة بدلاً من 24 ساعة",
+      "summary_ar": "أعلنت الحكومة البريطانية تعميم نظام تقني جديد في جميع أنحاء إنجلترا وويلز يتيح لضباط المراقبة القضائية تحديد مواقع المجرمين الخاضعين للأساور الإلكترونية (GPS) خلال أقل من 15 دقيقة بدلاً من الانتظار حتى 24 ساعة للحصول على البيانات من مزود الخدمة. يتضمن النظام ميزة خرائط حرارية تكشف المواقع التي يتردد عليها الخاضعون للمراقبة لتسريع رصد المخالفات وحماية الضحايا، وذلك بعد تجربة ميدانية استمرت خمسة أشهر. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-22",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "040b583bd4bb4b1eb3cbd074",
+      "category": "الأمن السيبراني",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/slc-issues-new-year-scam-warning-to-students",
+      "title_ar": "شركة القروض الطلابية البريطانية تحذّر من حملات تصيّد إلكتروني قبيل دفعات يناير 2027",
+      "summary_ar": "أصدرت شركة القروض الطلابية البريطانية (SLC) بتاريخ 22 ديسمبر 2026 تحذيراً للطلاب بشأن حملات احتيال وتصيّد عبر الرسائل النصية والبريد الإلكتروني والمكالمات الهاتفية تستهدف سرقة البيانات الشخصية والمصرفية قبيل صرف مليارات الجنيهات من دفعات يناير 2027. وأكدت الشركة أنها لن تطلب أبداً تأكيد البيانات الشخصية أو البنكية عبر الرسائل النصية أو البريد الإلكتروني، داعيةً الطلاب إلى التحقق من معلوماتهم حصراً عبر حساباتهم الآمنة على الإنترنت. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-22",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
       "id": "1fe51de627edeaa0abe1cbae",
       "category": "السياسة",
       "source": "Federal Trade Commission (FTC)",
@@ -42,6 +119,50 @@
       "title_ar": "لجنة التجارة الفيدرالية الأمريكية تلزم شركة USAP بتفكيك استحواذاتها في تكساس لاستعادة المنافسة في خدمات التخدير",
       "summary_ar": "أصدرت لجنة التجارة الفيدرالية الأمريكية (FTC) بتاريخ 21 ديسمبر 2026 أمراً نهائياً مقترحاً يُعد أكبر عملية تخارج لمزود رعاية صحية في التاريخ الحديث، يلزم شركة U.S. Anesthesia Partners (USAP) بتفكيك سلسلة استحواذاتها الممتدة لعقد كامل على خدمات التخدير في ولاية تكساس. يسوّي القرار دعوى مكافحة الاحتكار المرفوعة عام 2023، وقد تخلّت الشركة بالفعل عن عقودها الحصرية مع 10 مستشفيات في هيوستن ودالاس، ما أتاح تحرير أكثر من 245 ممارساً طبياً وخفض التكاليف التي كبّدت المرضى عشرات الملايين سنوياً. (المصدر: الملك العام الأمريكي 17 U.S.C. 105)",
       "published_at": "2026-12-21",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "b79052eabd2487605bd13472",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/pm-a-route-off-the-streets-for-everyone-who-needs-it-this-christmas",
+      "title_ar": "رئيس الوزراء البريطاني: توفير مسار للخروج من الشوارع لكل محتاج بحلول عيد الميلاد",
+      "summary_ar": "أعلنت الحكومة البريطانية أن جميع المناطق في إنجلترا واثقة من الوفاء بتعهد رئيس الوزراء آندي بيرنهام بتوفير مأوى دافئ وآمن لكل شخص بلا مأوى بحلول يوم عيد الميلاد. وأظهرت بيانات نوفمبر ارتفاع عدد من تلقّوا عرضاً واحداً على الأقل للخروج من الشوارع بنسبة 75% مقارنة بأكتوبر ليصل إلى 5,800 شخص، مع تقديم نحو 13,000 عرض إجمالي منذ بداية أكتوبر. وارتفع عدد الأسرّة الممولة إلى 4,181 سريراً بنهاية نوفمبر مع توقع وصولها إلى قرابة 6,400 سرير بحلول عيد الميلاد، في إطار سياسة Everyone In الدائمة وصندوق بناء مساكن المجالس المحلية بقيمة 60 مليار جنيه إسترليني. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-21",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "caaf3d747b820618882d853b",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/speeches/drones-have-transformed-the-war-in-sudan-bringing-death-and-destruction-to-civilians-far-beyond-the-conflicts-front-lines-uk-statement-at-the-un-secur",
+      "title_ar": "بريطانيا أمام مجلس الأمن: المسيّرات غيّرت حرب السودان وتسببت بمقتل أكثر من 1,630 مدنياً في 2026",
+      "summary_ar": "أكدت السفيرة البريطانية لدى الأمم المتحدة سارة ماكنتوش، في كلمة أمام مجلس الأمن بتاريخ 21 ديسمبر 2026، أن الطائرات المسيّرة غيّرت مسار الحرب في السودان ونقلت الموت والدمار للمدنيين بعيداً عن خطوط الجبهة، مع توثيق مفوضية الأمم المتحدة لحقوق الإنسان أكثر من 1,630 قتيلاً مدنياً جراء ضربات المسيّرات خلال 2026. وطالبت لندن أطراف النزاع بوقف الهجمات على المدنيين والمستشفيات وقوافل الإغاثة، وفتح المعابر بما يشمل رحلات الأمم المتحدة الجوية الإنسانية إلى دارفور، مع التذكير بتمديد نظام العقوبات الأممي رقم 1591 وحظر السلاح. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-21",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "3027d8461b0761cb0015f2c4",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/pm-call-with-the-leader-of-spains-peoples-party-and-future-prime-minister-of-spain-alberto-nunez-feijoo-21-december-2026",
+      "title_ar": "رئيس الوزراء البريطاني يبحث مع زعيم الحزب الشعبي الإسباني التعاون الدفاعي وأوكرانيا وجبل طارق",
+      "summary_ar": "أجرى رئيس الوزراء البريطاني اتصالاً هاتفياً بتاريخ 21 ديسمبر 2026 مع ألبرتو نونييث فيخو زعيم الحزب الشعبي الإسباني ورئيس الوزراء المقبل لإسبانيا. بحث الجانبان تعميق العلاقات الثنائية والفرص الاقتصادية، وتعزيز التعاون بين الصناعات الدفاعية بما في ذلك بناء السفن البحرية، ومواصلة دعم أوكرانيا وإبقاء الضغط على روسيا. كما أكد رئيس الوزراء البريطاني طموحه لتوثيق العلاقات مع أوروبا وتمسك بلاده بموقفها التاريخي من جبل طارق وضرورة الالتزام بالاتفاق البريطاني الأوروبي بشأن الإقليم. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-21",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "dbc769cd5f2e1ed462c3eb2c",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/uk-invests-in-sovereign-ai-infrastructure-to-accelerate-military-innovation-with-ukraine",
+      "title_ar": "بريطانيا تستثمر في بنية تحتية سيادية للذكاء الاصطناعي لتسريع الابتكار العسكري مع أوكرانيا",
+      "summary_ar": "أعلنت وزارة الدفاع البريطانية عن شراكة مع شركة Valarian البريطانية (مقرها لندن، وهو أول عقد لها مع الوزارة) لبناء نظام آمن لتخزين ومشاركة البيانات العسكرية الحساسة، بقيادة فرقة العمل السريعة لتسليم الذكاء الاصطناعي (TF RAID) التي تأسست في يونيو 2026 بميزانية 100 مليون جنيه إسترليني من خطة الاستثمار الدفاعي. يتيح النظام في إطار الشراكة البريطانية الأوكرانية للذكاء الاصطناعي تحليل البيانات الحساسة في بيئات آمنة تحت إشراف بشري دائم مع احتفاظ كل دولة بالسيطرة السيادية على بياناتها، ويُعد امتداداً لمبادرات سابقة بينها مسابقة UK-Ukraine Avengers AI Swarming Competition، بهدف تقليل الاعتماد على البنية التحتية الخارجية واختبار نموذج للتعاون المستقبلي مع الحلفاء. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-20",
       "model": "gemini-task-mode",
       "content_basis": "approved_summary"
     },
