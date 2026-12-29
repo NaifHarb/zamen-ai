@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-25T22:46:23.524Z",
+  "updated_at": "2026-12-29T21:15:18.056Z",
   "items": [
+    {
+      "id": "fdd7c89568c8134631c664ca",
+      "category": "التقنية",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/up-to-one-million-households-access-vital-support-thanks-to-government-innovation-are-you-missing-out",
+      "title_ar": "نحو مليون أسرة بريطانية تستخدم خدمة رقمية جديدة لإثبات الاستحقاق والحصول على الدعم",
+      "summary_ar": "أعلنت وزارة العمل والمعاشات البريطانية بتاريخ 29 ديسمبر 2026 تحميل نحو مليون خطاب إلكتروني لإثبات استحقاق الإعانات منذ رقمنة الخدمة في سبتمبر 2025، مما أتاح للأسر ذات الدخل المنخفض تسريع الاستفادة من خصومات الطاقة (150 جنيهاً إسترلينياً) وتعريفات الإنترنت والاتصالات الاجتماعية (وفورات تتجاوز 200 جنيه سنوياً) وتخفيضات ضريبة المجلس دون الحاجة لزيارة مراكز التوظيف. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-29",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "73de80719e8a60d52b575a00",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/speeches/the-united-kingdom-is-concerned-by-developments-in-cuba-uk-statement-at-the-un-security-council",
+      "title_ar": "بريطانيا تعرب أمام مجلس الأمن عن قلقها بشأن التطورات في كوبا وتدعو لحل دبلوماسي",
+      "summary_ar": "أكدت المملكة المتحدة في بيان أمام مجلس الأمن الدولي بتاريخ 29 ديسمبر 2026 أنها لم ترَ أدلة تبرر العمل العسكري في كوبا بتاريخ 28 ديسمبر وفق القانون الدولي، وأنها لا تدعمه. وشددت بريطانيا على رفضها للحل العسكري مع دعوتها في الوقت ذاته إلى إصلاحات سياسية واقتصادية في كوبا واحترام حقوق الإنسان ورفع الحصار الأمريكي واللجوء إلى الحوار والدبلوماسية. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-29",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
     {
       "id": "50c4765167cabfa71c201e48",
       "category": "السياسة",
