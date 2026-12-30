@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-30T03:30:17.705Z",
+  "updated_at": "2026-12-30T16:00:44.939Z",
   "items": [
+    {
+      "id": "f07d0fa31990a7e0341a924d",
+      "category": "الذكاء الاصطناعي",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/standing-up-for-wales-welsh-secretary-stephen-kinnock-looks-ahead-to-2027",
+      "title_ar": "وزير شؤون ويلز يستعرض خطط 2027 لصناعات الذكاء الاصطناعي والطاقة النووية وضمان وظائف الشباب",
+      "summary_ar": "استعرض وزير شؤون ويلز ستيفن كينوك بتاريخ 30 ديسمبر 2026 أولويات خطة الحكومة البريطانية لعام 2027 في ويلز، والتي تشمل تطوير صناعات المستقبل مثل الذكاء الاصطناعي والطاقة النووية والصلب الأخضر وطاقة الرياح البحرية العائمة، إلى جانب اتفاق تجاري مع الاتحاد الأوروبي لتخفيف الأعباء عن المزارعين والمصدرين، وبرنامج ضمان الوظائف الذي يستهدف توفير نحو 3,500 وظيفة مدفوعة للشباب بين 2026 و2029. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-30",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
     {
       "id": "fdd7c89568c8134631c664ca",
       "category": "التقنية",
