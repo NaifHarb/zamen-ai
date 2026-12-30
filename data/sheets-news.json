@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T21:15:18.056Z",
+  "updated_at": "2026-12-30T03:30:17.705Z",
   "items": [
     {
       "id": "fdd7c89568c8134631c664ca",
@@ -19,6 +19,17 @@
       "article_url": "https://www.gov.uk/government/speeches/the-united-kingdom-is-concerned-by-developments-in-cuba-uk-statement-at-the-un-security-council",
       "title_ar": "بريطانيا تعرب أمام مجلس الأمن عن قلقها بشأن التطورات في كوبا وتدعو لحل دبلوماسي",
       "summary_ar": "أكدت المملكة المتحدة في بيان أمام مجلس الأمن الدولي بتاريخ 29 ديسمبر 2026 أنها لم ترَ أدلة تبرر العمل العسكري في كوبا بتاريخ 28 ديسمبر وفق القانون الدولي، وأنها لا تدعمه. وشددت بريطانيا على رفضها للحل العسكري مع دعوتها في الوقت ذاته إلى إصلاحات سياسية واقتصادية في كوبا واحترام حقوق الإنسان ورفع الحصار الأمريكي واللجوء إلى الحوار والدبلوماسية. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-29",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "5a7a30494c84539c646ded2b",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/uk-government-position-on-us-strikes-on-cuba-29-december",
+      "title_ar": "الحكومة البريطانية تنشر موقفها الرسمي من الضربات الأمريكية على كوبا: لم نُبلَّغ مسبقاً ولا نشارك",
+      "summary_ar": "أوضحت الحكومة البريطانية في بيان رسمي بتاريخ 29 ديسمبر 2026 حول الضربات الأمريكية على كوبا في 28 ديسمبر أنها لم تُبلَّغ مسبقاً ولم تشارك فيها، مؤكدة عدم وجود أدلة تبرر الضربات بموجب القانون الدولي وعدم دعمها للعمل العسكري، مع الدعوة لخفض التصعيد والحل الدبلوماسي ورفع الحصار الأمريكي بالتوازي مع الإصلاح السياسي والاقتصادي. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
       "published_at": "2026-12-29",
       "model": "gemini-task-mode",
       "content_basis": "approved_summary"
