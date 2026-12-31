@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-30T16:00:44.939Z",
+  "updated_at": "2026-12-31T03:30:32.719Z",
   "items": [
+    {
+      "id": "0fb416be1d199b2b5ec8dcb3",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/douglas-alexander-2027-will-deliver-for-scotland",
+      "title_ar": "وزير شؤون اسكتلندا يستعرض أولويات الحكومة البريطانية لعام 2027 ضمن خطة العشر سنوات",
+      "summary_ar": "نشر وزير شؤون اسكتلندا دوغلاس ألكسندر بتاريخ 31 ديسمبر 2026 رسالة بمناسبة العام الجديد استعرض فيها التزامات الحكومة البريطانية لعام 2027 تجاه اسكتلندا ضمن خطة رئيس الوزراء أندي بيرنهام العشرية «Hope for Britain»، مشيراً إلى إبراز خطوات مكافحة الفقر بعد إلغاء سقف الطفلين وتحديث مؤسسات الدولة. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-31",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
     {
       "id": "f07d0fa31990a7e0341a924d",
       "category": "الذكاء الاصطناعي",
