@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T03:30:32.719Z",
+  "updated_at": "2026-12-31T15:45:17.723Z",
   "items": [
     {
       "id": "0fb416be1d199b2b5ec8dcb3",
@@ -8,6 +8,17 @@
       "article_url": "https://www.gov.uk/government/news/douglas-alexander-2027-will-deliver-for-scotland",
       "title_ar": "وزير شؤون اسكتلندا يستعرض أولويات الحكومة البريطانية لعام 2027 ضمن خطة العشر سنوات",
       "summary_ar": "نشر وزير شؤون اسكتلندا دوغلاس ألكسندر بتاريخ 31 ديسمبر 2026 رسالة بمناسبة العام الجديد استعرض فيها التزامات الحكومة البريطانية لعام 2027 تجاه اسكتلندا ضمن خطة رئيس الوزراء أندي بيرنهام العشرية «Hope for Britain»، مشيراً إلى إبراز خطوات مكافحة الفقر بعد إلغاء سقف الطفلين وتحديث مؤسسات الدولة. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2026-12-31",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
+    {
+      "id": "d95f00b9b954d738e7624798",
+      "category": "التقنية",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/publications/edition-10-making-tax-digital-for-income-tax-software-developer-newsletter",
+      "title_ar": "هيئة الإيرادات البريطانية تصدر العدد العاشر من نشرة مطوري البرمجيات للضرائب الرقمية",
+      "summary_ar": "أصدرت هيئة الإيرادات والجمارك البريطانية (HMRC) بتاريخ 31 ديسمبر 2026 العدد العاشر من نشرتها الفنية المخصصة لمطوري البرمجيات حول منظومة «جعل الضرائب رقمية» لضريبة الدخل (Making Tax Digital)، متضمنة أحدث التغييرات وتحديثات أداء الخدمة والإجراءات المطلوبة من المطورين قبل العدد القادم في يناير 2027. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
       "published_at": "2026-12-31",
       "model": "gemini-task-mode",
       "content_basis": "approved_summary"
