@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-31T15:45:17.723Z",
+  "updated_at": "2027-01-02T03:45:25.948Z",
   "items": [
+    {
+      "id": "13f354fbc4771eed2d8d52d9",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/pm-call-with-president-trump-of-the-united-states-1-january-2027",
+      "title_ar": "رئيس الوزراء البريطاني يبحث مع ترامب تطورات الشرق الأوسط ويدعو لضبط النفس وتجنب العمل العسكري",
+      "summary_ar": "أجرى رئيس الوزراء البريطاني أندي بيرنهام اتصالاً هاتفياً مع الرئيس الأمريكي دونالد ترامب مساء 1 يناير 2027 لبحث الأوضاع في الشرق الأوسط. ودعا بيرنهام إلى دراسة جميع البدائل الممكنة للعمل العسكري في المنطقة، ومشدداً على ضرورة انخراط إيران في دبلوماسية جادة، والتحلي بضبط النفس من جميع الأطراف للحد من تداعيات الصراع المستمر. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2027-01-01",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
     {
       "id": "0fb416be1d199b2b5ec8dcb3",
       "category": "السياسة",
