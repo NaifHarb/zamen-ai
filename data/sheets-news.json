@@ -1,6 +1,17 @@
 {
-  "updated_at": "2027-01-02T03:45:25.948Z",
+  "updated_at": "2027-01-02T15:30:17.233Z",
   "items": [
+    {
+      "id": "578f1e4ab29e61f924f478c9",
+      "category": "السياسة",
+      "source": "GOV.UK (OGL v3.0)",
+      "article_url": "https://www.gov.uk/government/news/prime-ministers-statement-on-the-middle-east-2-january-2027",
+      "title_ar": "بريطانيا تؤكد عدم مشاركتها في الضربات ضد إيران وتدعو لضغط اقتصادي وحل دبلوماسي",
+      "summary_ar": "أعلن رئيس الوزراء البريطاني بتاريخ 2 يناير 2027 أن المملكة المتحدة لم تشارك في الضربات الأخيرة ضد إيران ولا تدعمها، مؤكداً أن تصعيد الصراع في الشرق الأوسط يهدد بتعميق أزمة تكاليف المعيشة والاستقرار العالمي. وأدان البيان بشدة تصرفات النظام الإيراني، معلناً تكثيف الجهود مع الشركاء الأوروبيين والخليجيين لتقليص أمد الصراع والدفع نحو ضغط اقتصادي مستدام وحل دبلوماسي يمنع إيران من تطوير سلاح نووي. (رخصة OGL v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "published_at": "2027-01-02",
+      "model": "gemini-task-mode",
+      "content_basis": "approved_summary"
+    },
     {
       "id": "13f354fbc4771eed2d8d52d9",
       "category": "السياسة",
